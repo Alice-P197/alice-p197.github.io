@@ -3,238 +3,998 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>计算光学资源索引 · Computational Optics Index</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="mask-icon" href="favicon.svg" color="#12110e">
-<meta name="theme-color" content="#12110e">
-<meta name="description" content="计算光学与深度学习资源索引：论文复现、衍射传播、相位反演、光束整形与工具集。">
+<title>ALICE-P197 · 导航站</title>
+<meta name="description" content="ALICE-P197 的仓库、官网、安装包与在线站点导航：48 个仓库、15 个站点、16 次发布。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2304060a'/%3E%3Crect x='8' y='8' width='48' height='48' fill='none' stroke='%2339e6ff' stroke-width='2'/%3E%3Cpath d='M8 32h48M32 8v48' stroke='%23c8ff4d' stroke-width='1.5' opacity='.7'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
 <style>
 :root{
-  --paper:#fbfaf7;
-  --ink:#12110e;
-  --muted:#6c675d;
-  --line:#dcd7cc;
-  --accent:#24486b;
-  --soft:#efece4;
+  --bg:#04060a;
+  --bg2:#080c12;
+  --panel:#0a0f16;
+  --panel2:#0e141d;
+  --ink:#edf2f8;
+  --mut:#8592a3;
+  --dim:#4d5765;
+  --line:rgba(255,255,255,.07);
+  --line2:rgba(255,255,255,.15);
+  --cy:#39e6ff;
+  --lime:#c8ff4d;
+  --amber:#ffb03a;
+  --mag:#ff5ea8;
+  --sans:"Segoe UI Variable Display","Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;
+  --mono:"Cascadia Code","JetBrains Mono",Consolas,"SFMono-Regular",monospace;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--paper);
-  color:var(--ink);
-  font-family:"Times New Roman","SimSun","Songti SC",serif;
-  font-size:15.5px;
-  line-height:1.65;
-}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
-hr{border:0;height:1px;background:var(--line)}
+img{display:block}
+::selection{background:rgba(57,230,255,.3);color:#fff}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#05070b}
+::-webkit-scrollbar-thumb{background:#1a2330;border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:#2a3646}
+.mono{font-family:var(--mono)}
 
-/* header */
-.top{border-bottom:1px solid var(--line)}
-.top-in{display:flex;align-items:center;justify-content:space-between;
-  height:56px;max-width:1120px;margin:0 auto;padding:0 32px}
-.mark{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-.nav{display:flex;gap:24px;font-size:13.5px;color:var(--muted)}
-.nav a:hover{color:var(--accent)}
-.nav a::after{content:"";display:block;height:1px;background:transparent}
-.nav a:hover::after{background:var(--accent)}
+/* ---------- topbar ---------- */
+.topbar{
+  position:fixed;left:0;right:0;top:0;z-index:40;
+  display:flex;align-items:center;gap:18px;
+  padding:16px clamp(18px,4vw,54px);
+  transition:background .3s,border-color .3s,padding .3s;
+  border-bottom:1px solid transparent;
+}
+.topbar.stuck{background:rgba(4,6,10,.82);backdrop-filter:blur(14px);border-bottom-color:var(--line);padding-top:11px;padding-bottom:11px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:#cfdae8}
+.brand i{width:7px;height:7px;background:var(--cy);border-radius:1px;box-shadow:0 0 12px var(--cy);display:block}
+.topnav{display:flex;align-items:center;gap:clamp(12px,2vw,26px);margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--mut)}
+.topnav a{padding:4px 0;border-bottom:1px solid transparent;transition:.2s}
+.topnav a:hover{color:#fff;border-bottom-color:var(--cy)}
+.topnav .k{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);padding:6px 10px;border-radius:2px;color:#c7d4e4;cursor:pointer;background:rgba(255,255,255,.03)}
+.topnav .k:hover{border-color:var(--cy);color:#fff}
+@media(max-width:860px){.topnav a:not(.k){display:none}.brand{font-size:10.5px}}
 
-/* masthead */
-.head{padding:56px 0 34px;border-bottom:1px solid var(--line)}
-.kicker{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;
-  color:var(--muted)}
-h1{font-size:clamp(30px,4vw,40px);font-weight:400;letter-spacing:.01em;
-  line-height:1.3;margin:14px 0 10px}
-.sub{color:var(--muted);max-width:700px;margin-top:4px}
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:min(94svh,1000px);display:flex;flex-direction:column;
+  padding:0 clamp(18px,4vw,54px);overflow:hidden;isolation:isolate;
+}
+.hero-img{position:absolute;inset:0;z-index:-3}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.04);animation:ken 26s ease-in-out infinite alternate}
+@keyframes ken{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-1.5%,-1%,0)}}
+.hero-grad{
+  position:absolute;inset:0;z-index:-2;
+  background:
+    linear-gradient(90deg,rgba(4,6,10,.96) 0%,rgba(4,6,10,.88) 34%,rgba(4,6,10,.5) 66%,rgba(4,6,10,.72) 100%),
+    linear-gradient(0deg,var(--bg) 2%,rgba(4,6,10,.55) 30%,rgba(4,6,10,.2) 60%,rgba(4,6,10,.7) 100%);
+}
+.hero-grid{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(circle at 30% 40%,#000 5%,transparent 72%);
+  -webkit-mask-image:radial-gradient(circle at 30% 40%,#000 5%,transparent 72%);
+  opacity:.55;
+}
+.hero-scan{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px);
+  mix-blend-mode:overlay;opacity:.4;
+}
+.hero-in{
+  position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;
+  max-width:1400px;width:100%;padding:clamp(88px,12vh,150px) 0 4vh;
+}
+.hud-tag{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--cy);text-transform:uppercase;margin-bottom:clamp(14px,2.4vh,26px)}
+.hud-tag s{display:inline-block;width:26px;height:1px;background:var(--cy);opacity:.8}
+h1{
+  font-size:clamp(64px,13vw,176px);line-height:.92;font-weight:900;letter-spacing:-.045em;
+  background:linear-gradient(94deg,#fff 0%,#e8f9ff 38%,#a9ecff 76%,#66d9ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 38px rgba(57,230,255,.18));
+}
+h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px rgba(57,230,255,.72);font-weight:700}
+.hero-sub{margin-top:clamp(16px,2.6vh,26px);font-size:clamp(14px,1.25vw,17px);color:#c2cede;max-width:620px}
+.hero-sub b{color:#fff}
+.hero-sub .sep{color:var(--dim);margin:0 8px}
 
-/* section */
-.sec{padding:46px 0}
-.sec-h{display:flex;align-items:baseline;justify-content:space-between;
-  gap:20px;margin-bottom:20px}
-.sec-h h2{font-size:17px;font-weight:400;letter-spacing:.06em}
-.sec-h .n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted)}
+/* command bar */
+.cmd{
+  position:relative;width:min(640px,100%);margin-top:clamp(22px,3.4vh,34px);
+  display:flex;align-items:center;gap:12px;padding:14px 16px;
+  background:rgba(10,15,22,.72);border:1px solid var(--line2);border-radius:3px;
+  backdrop-filter:blur(10px);transition:border-color .2s,box-shadow .2s;
+}
+.cmd:focus-within{border-color:var(--cy);box-shadow:0 0 0 1px rgba(57,230,255,.25),0 18px 40px -20px rgba(57,230,255,.4)}
+.cmd .ico{font-family:var(--mono);color:var(--cy);font-size:15px}
+.cmd input{
+  flex:1;background:none;border:0;outline:0;color:var(--ink);
+  font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;min-width:0;
+}
+.cmd input::placeholder{color:#5f6b7b}
+.cmd kbd{
+  font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#98a5b6;
+  border:1px solid var(--line2);padding:3px 6px;border-radius:2px;white-space:nowrap;
+}
+.cmd-res{
+  position:absolute;left:-1px;right:-1px;top:calc(100% + 6px);z-index:20;
+  background:rgba(7,11,17,.97);border:1px solid var(--line2);border-radius:3px;
+  box-shadow:0 30px 60px -20px #000;max-height:340px;overflow:auto;display:none;
+}
+.cmd-res.on{display:block}
+.cmd-res .hit{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.12em;padding:9px 14px;border-bottom:1px solid var(--line)}
+.cmd-res a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);transition:background .15s}
+.cmd-res a:last-child{border-bottom:0}
+.cmd-res a:hover,.cmd-res a.sel{background:rgba(57,230,255,.08)}
+.cmd-res .ct{font-size:13px;color:#fff;white-space:nowrap}
+.cmd-res .cr{font-family:var(--mono);font-size:11px;color:var(--cy);opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmd-res .cc{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--dim);border:1px solid var(--line);padding:2px 6px;border-radius:2px;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.cmd-res .empty{padding:18px 14px;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
 
-/* site cards */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media(max-width:960px){.cards{grid-template-columns:repeat(2,1fr)}}
-.card{border:1px solid var(--line);background:#fff;padding:24px 22px 18px;
-  display:flex;flex-direction:column;min-height:178px;
-  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
-.card:hover{transform:translateY(-2px);border-color:#b9b2a4;
-  box-shadow:0 10px 24px -20px rgba(18,17,14,.55)}
-.c-num{font-size:11.5px;color:var(--muted);letter-spacing:.12em}
-.c-title{font-size:16px;margin:10px 0 2px;line-height:1.4}
-.c-title a:hover{color:var(--accent)}
-.c-en{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
-.c-desc{font-size:13.5px;color:var(--muted);margin-top:13px;flex:1}
-.c-foot{display:flex;align-items:center;justify-content:space-between;
-  margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
-.c-tag{font-size:11.5px;color:#4e4941;background:var(--soft);
-  border:1px solid var(--line);padding:1px 8px}
-.c-go{font-size:13.5px;color:var(--accent)}
-.c-go:hover{text-decoration:underline}
+.hero-stats{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,54px);margin-top:clamp(24px,4vh,38px)}
+.hstat .n{font-family:var(--mono);font-size:clamp(24px,2.6vw,34px);line-height:1.1;font-weight:600;letter-spacing:-.03em;color:#fff}
+.hstat .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;margin-top:4px}
+.hstat .n i{font-style:normal;font-size:.5em;color:var(--cy);margin-left:4px;vertical-align:2px}
 
-/* repos */
-.cols{columns:2;column-gap:48px}
-@media(max-width:780px){.cols{columns:1}}
-.grp{break-inside:avoid;margin-bottom:28px}
-.grp h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);font-weight:400;margin-bottom:9px;
-  padding-bottom:7px;border-bottom:1px solid var(--line)}
-.grp ul{list-style:none}
-.grp li{padding:2px 0;font-size:13.5px}
-.grp li a:hover{color:var(--accent);text-decoration:underline}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(24px,4vh,38px)}
+.jump a{
+  display:inline-flex;align-items:center;gap:8px;padding:9px 14px;
+  border:1px solid var(--line2);border-radius:2px;font-size:12.5px;color:#d5e0ee;
+  background:rgba(255,255,255,.035);transition:.18s;
+}
+.jump a:hover{border-color:var(--cy);color:#fff;background:rgba(57,230,255,.09);transform:translateY(-1px)}
+.jump a b{font-family:var(--mono);font-size:10px;color:var(--cy);font-weight:400}
+.hero-foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 0 22px;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:rgba(190,205,220,.4)}
+.hero-foot .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent);margin:0 14px}
+@media(max-height:700px){.hero-in{padding:12vh 0 2vh}.jump{margin-top:18px}}
 
-footer{border-top:1px solid var(--line);padding:26px 0 40px;
-  font-size:12.5px;color:var(--muted);display:flex;
-  justify-content:space-between;gap:14px;flex-wrap:wrap}
-footer a:hover{color:var(--accent)}
+/* ---------- shell ---------- */
+main{position:relative;z-index:3;background:var(--bg)}
+.sec{padding:clamp(46px,6.5vh,86px) clamp(18px,4vw,54px);max-width:1440px;margin:0 auto}
+.sec + .sec{border-top:1px solid var(--line)}
+.s-head{display:grid;grid-template-columns:1fr auto;gap:clamp(20px,4vw,50px);align-items:center;margin-bottom:clamp(26px,3.2vh,40px)}
+.s-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:14px}
+.s-no{font-family:var(--mono);font-size:clamp(34px,5vw,62px);font-weight:300;line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.3)}
+.s-title h2{font-size:clamp(24px,3vw,38px);font-weight:800;letter-spacing:-.02em}
+.s-cnt{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--cy);border:1px solid rgba(57,230,255,.3);padding:4px 9px;border-radius:2px;align-self:center}
+.s-desc{margin-top:12px;font-size:13px;color:var(--mut);max-width:620px}
+.s-media{position:relative;width:clamp(200px,24vw,300px);border:1px solid var(--line);background:#070b11}
+.s-media img{width:100%;height:clamp(110px,11vw,150px);object-fit:cover;filter:saturate(.92) contrast(1.02) brightness(.86)}
+.s-media .cap{
+  position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:8px;
+  padding:8px 10px;background:linear-gradient(0deg,rgba(4,6,10,.94),transparent);
+  font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:#a8b6c6;
+}
+.s-media::before,.s-media::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--cy);opacity:.6;z-index:2}
+.s-media::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.s-media::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+@media(max-width:780px){.s-head{grid-template-columns:1fr}.s-media{display:none}}
 
-@media(max-width:680px){
-  .wrap,.top-in{padding:0 20px}
-  .nav{gap:14px;font-size:13px}
-  .head{padding:38px 0 26px}
-  .cards{grid-template-columns:1fr}
+/* ---------- strip ---------- */
+.strip{position:relative;height:clamp(170px,24vw,240px);overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip img{width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:brightness(.62) saturate(1.05)}
+.strip .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,6,10,.94),rgba(4,6,10,.5) 55%,rgba(4,6,10,.86))}
+.strip .in{
+  position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+  padding:0 clamp(18px,4vw,54px) clamp(20px,3vw,30px);
+}
+.strip h3{font-size:clamp(18px,2.2vw,26px);font-weight:700;letter-spacing:-.01em}
+.strip p{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#96a5b6;margin-top:6px}
+.strip .big{font-family:var(--mono);font-size:clamp(30px,5vw,56px);line-height:1;color:#fff;font-weight:600}
+.strip .big i{font-style:normal;font-size:11px;color:var(--lime);letter-spacing:.14em;margin-left:8px;vertical-align:6px}
+
+/* ---------- product bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pcard{
+  position:relative;display:flex;flex-direction:column;gap:0;overflow:hidden;
+  border:1px solid var(--line);background:var(--panel);border-radius:2px;
+  padding:20px 18px 18px;transition:border-color .2s,transform .2s,background .2s;
+}
+.pcard::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:radial-gradient(300px 200px at var(--mx,50%) var(--my,50%),rgba(57,230,255,.1),transparent 65%);
+}
+.pcard:hover{transform:translateY(-3px);border-color:rgba(57,230,255,.4);background:var(--panel2)}
+.pcard:hover::after{opacity:1}
+.p-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em}
+.p-top .id{color:var(--dim)}
+.p-top .ver{color:var(--amber)}
+.p-cn{font-size:19px;font-weight:700;margin-top:10px;letter-spacing:-.015em;line-height:1.35}
+.p-en{display:inline-block;font-family:var(--mono);font-size:11.5px;color:var(--cy);margin-top:3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-en:hover{text-decoration:underline;text-underline-offset:3px}
+.p-d{font-size:13px;color:var(--mut);margin-top:11px;min-height:40px}
+.p-f{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.pill{
+  font-size:11px;padding:5px 10px;border:1px solid var(--line2);border-radius:2px;color:#d3dfec;
+  transition:.16s;display:inline-flex;align-items:center;gap:5px;
+}
+.pill:hover{color:#fff;border-color:var(--cy);background:rgba(57,230,255,.1)}
+.pill.x{color:var(--dim);border-color:var(--line);cursor:default}
+.pill.x:hover{color:var(--dim);border-color:var(--line);background:none}
+.pcard.big{grid-column:span 2;padding:24px 24px 20px;min-height:300px}
+.pcard.big .p-cn{font-size:26px}
+.pcard.big .p-d{font-size:14px;min-height:0;max-width:94%;line-height:1.7}
+.pcard.big .p-top{font-size:10px}
+.pcard.big::before{
+  content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;
+  background:radial-gradient(circle,rgba(57,230,255,.16),transparent 68%);filter:blur(6px);
+}
+.pcard.pic{padding:0;border-color:var(--line2);display:grid;grid-template-columns:1fr .92fr;min-height:320px}
+.pcard.pic .bg{position:relative;inset:auto;grid-area:1/2;overflow:hidden;border-left:1px solid var(--line)}
+.pcard.pic .bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.8) saturate(1.05);transition:transform .5s}
+.pcard.pic:hover .bg img{transform:scale(1.05)}
+.pcard.pic .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--panel) 0%,rgba(10,15,22,.55) 26%,rgba(4,6,10,0) 62%)}
+.pcard.pic .inner{grid-area:1/1;position:relative;z-index:1;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
+.pcard.pic .p-d{color:#b6c3d3;max-width:100%}.pcard.pic .p-en{font-size:11px}.pcard.pic .p-top{margin-bottom:auto}
+.pcard.outro{
+  grid-column:span 3;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:clamp(18px,3vw,38px);
+  background:linear-gradient(100deg,rgba(57,230,255,.10),rgba(4,6,10,0) 58%),var(--panel);
+  border-color:rgba(57,230,255,.28);
+}
+.pcard.outro:hover{border-color:var(--cy);background:linear-gradient(100deg,rgba(57,230,255,.16),rgba(4,6,10,0) 58%),var(--panel2)}
+.o-num{font-family:var(--mono);font-size:clamp(56px,7vw,96px);line-height:.82;font-weight:600;color:transparent;-webkit-text-stroke:1.2px rgba(57,230,255,.55)}
+.o-tx b{display:block;font-size:18px;letter-spacing:-.01em}
+.o-tx span{display:block;margin-top:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--dim)}
+.o-arrow{font-size:24px;color:var(--cy);line-height:1;margin-left:auto}
+@media(max-width:1100px){.pcard.outro{grid-column:span 2}}
+@media(max-width:640px){.pcard.outro{grid-column:span 1;flex-direction:column;align-items:flex-start;gap:18px}}
+@media(max-width:1100px){.bento{grid-template-columns:repeat(2,1fr)}.pcard.big{grid-column:span 2}}
+@media(max-width:640px){.bento{grid-template-columns:1fr}.pcard.big{grid-column:span 1;min-height:0}.pcard.pic{grid-template-columns:1fr}.pcard.pic .bg{grid-area:1/1;height:180px;border-left:0;border-bottom:1px solid var(--line)}.pcard.pic .bg::after{background:linear-gradient(180deg,rgba(4,6,10,0) 30%,var(--panel) 100%)}.pcard.pic .inner{grid-area:2/1;padding:20px 22px 24px}.hero{min-height:auto}.hero-in{padding:92px 0 26px}}
+
+/* ---------- repo table ---------- */
+.catblock{margin-bottom:clamp(26px,4vh,40px)}
+.catblock:last-child{margin-bottom:0}
+.cathead{display:flex;align-items:center;gap:12px;margin-bottom:6px;padding-bottom:10px;border-bottom:1px solid var(--line2)}
+.cathead .dot{width:6px;height:6px;border-radius:1px}
+.cathead h4{font-size:14px;font-weight:600;letter-spacing:.02em}
+.cathead .n{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.1em}
+.cathead .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.rows{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(20px,3vw,48px)}
+.row{
+  display:grid;grid-template-columns:minmax(0,1fr) 104px 58px;gap:12px;align-items:center;
+  padding:9px 8px 9px 10px;border-bottom:1px solid var(--line);border-left:1px solid transparent;transition:.15s;
+}
+.row:hover{background:rgba(57,230,255,.045);border-left-color:var(--cy)}
+.row .cn{display:flex;align-items:baseline;gap:9px;min-width:0;font-size:14px;color:#e6eef7;white-space:nowrap}
+.row .cn .nm{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .repo{flex:0 1 auto;min-width:0;font-family:var(--mono);font-size:11px;color:rgba(57,230,255,.8);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row:hover .repo{color:var(--cy)}
+.row .meta{font-family:var(--mono);font-size:9.5px;color:#5d6977;letter-spacing:.05em;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .meta.v{color:var(--amber)}
+@media(max-width:820px){.rows{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr) 54px}.row .meta:not(.date){display:none}.row .meta{font-size:9px}}
+
+/* ---------- sites ---------- */
+.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.site{
+  position:relative;border:1px solid var(--line);background:var(--panel);border-radius:2px;
+  padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;transition:.2s;
+}
+.site:hover{border-color:rgba(57,230,255,.36);background:var(--panel2);transform:translateY(-2px)}
+.site .st{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--dim)}
+.live{display:inline-flex;align-items:center;gap:5px;color:#59e08d;letter-spacing:.1em}
+.live i{width:4px;height:4px;border-radius:50%;background:#59e08d;box-shadow:0 0 8px #59e08d}
+.site .nm{font-size:16px;font-weight:600}.site.wide{grid-column:span 2}.site.wide .nm{font-size:19px}
+.site .u{font-family:var(--mono);font-size:10.5px;color:var(--cy);opacity:.8}
+.site .dd{font-size:12px;color:var(--mut);line-height:1.65}
+
+/* ---------- timeline ---------- */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.mo{background:var(--bg2);padding:20px 18px;display:flex;flex-direction:column;gap:0}
+.mo-h{display:flex;align-items:baseline;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line2);margin-bottom:14px}
+.mo-h .m{font-family:var(--mono);font-size:28px;line-height:1;font-weight:300;letter-spacing:-.02em;color:#fff}
+.mo-h .y{font-family:var(--mono);font-size:9.5px;color:var(--dim);letter-spacing:.12em}
+.mo-h .c{margin-left:auto;font-family:var(--mono);font-size:9px;color:var(--cy)}
+.mo .t{font-size:12px;color:var(--mut);margin-bottom:14px;line-height:1.5}
+.ev{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.06);position:relative}
+.ev:last-child{border-bottom:0}
+.ev .d{font-family:var(--mono);font-size:9.5px;color:var(--dim);letter-spacing:.04em;padding-top:3px}
+.ev .c{font-size:12.2px;color:#bcc8d6;line-height:1.65}
+.ev .c b{color:#fff;font-weight:600}
+.ev .c a{color:var(--cy);border-bottom:1px solid rgba(57,230,255,.25)}
+.ev .c a:hover{border-color:var(--cy)}
+.ev .c .v{font-family:var(--mono);font-size:9px;color:var(--amber);margin-left:3px}
+@media(max-width:1000px){.tl{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.site.wide{grid-column:span 1}.site.wide .nm{font-size:17px}}
+@media(max-width:620px){.tl{grid-template-columns:1fr}}
+
+.note{
+  margin-top:clamp(24px,4vh,38px);padding:15px 18px;border:1px solid var(--line);
+  border-left:2px solid rgba(57,230,255,.6);background:rgba(57,230,255,.03);
+  font-family:var(--mono);font-size:11px;line-height:1.9;color:var(--mut);max-width:900px;
+}
+.note b{color:#dfe8f2;font-weight:500}
+
+footer{
+  border-top:1px solid var(--line);padding:34px clamp(18px,4vw,54px) 54px;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--dim);
+}
+footer a{color:#98a6b8;border-bottom:1px solid transparent}
+footer a:hover{color:var(--cy);border-bottom-color:var(--cy)}
+
+/* reveal */
+html.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html.js .rv{opacity:1;transform:none}
+  .hero-img img,.hero-scan{animation:none}
 }
 </style>
 </head>
 <body>
 
-<div class="top">
-  <div class="top-in">
-    <span class="mark">Computational Optics · Index</span>
-    <nav class="nav">
-      <a href="#sites">站点</a>
-      <a href="#repos">仓库</a>
-      <a href="https://github.com/Alice-P197" target="_blank" rel="noopener">GitHub</a>
-    </nav>
+<div class="topbar" id="topbar">
+  <div class="brand"><i></i> ALICE-P197</div>
+  <nav class="topnav">
+    <a href="#products">产品</a>
+    <a href="#repos">仓库</a>
+    <a href="#sites">站点</a>
+    <a href="#timeline">时间线</a>
+    <a class="k" href="#top" id="kbtn">⌕ 搜索 <kbd style="border:0;padding:0;color:inherit">Ctrl K</kbd></a>
+    <a href="https://github.com/Alice-P197" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div>
+
+<section class="hero" id="top">
+  <div class="hero-img"><img src="assets/lab.jpg" alt="光学实验台" loading="eager"></div>
+  <div class="hero-grad"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-scan"></div>
+
+  <div class="hero-in">
+    <div class="hud-tag"><s></s> ALICE-P197 // PERSONAL INDEX // 2026</div>
+    <h1>导航<em>站</em></h1>
+    <p class="hero-sub">
+      <b>48</b> 个仓库<span class="sep">/</span><b>15</b> 个在线站点<span class="sep">/</span><b>16</b> 次发布
+      <span class="sep">/</span> 官网、安装包、源码，一页直达。
+    </p>
+
+    <div class="cmd" id="cmd">
+      <span class="ico">⌕</span>
+      <input id="q" type="text" placeholder="搜索仓库 / 官网 / 版本，例如 meow、阅读器、v3.6" autocomplete="off" spellcheck="false" aria-label="搜索">
+      <kbd>Ctrl K</kbd>
+      <div class="cmd-res" id="res"></div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hstat"><div class="n">48<i>REPO</i></div><div class="l">总仓库</div></div>
+      <div class="hstat"><div class="n">45<i>PUBLIC</i></div><div class="l">公开</div></div>
+      <div class="hstat"><div class="n">15<i>SITE</i></div><div class="l">在线站点</div></div>
+      <div class="hstat"><div class="n">16<i>REL</i></div><div class="l">发布版本</div></div>
+    </div>
+
+    <div class="jump">
+      <a href="#products"><b>01</b> 产品 15</a>
+      <a href="#repos"><b>02</b> 仓库 44</a>
+      <a href="#sites"><b>03</b> 站点 15</a>
+      <a href="#timeline"><b>04</b> 时间线</a>
+      <a href="https://github.com/Alice-P197?tab=repositories" target="_blank" rel="noopener"><b>↗</b> GitHub</a>
+    </div>
+  </div>
+
+  <div class="hero-foot"><span>DATA 2026-11-28</span><span class="ln"></span><span>GITHUB API / PAGES PROBE</span></div>
+</section>
+
+<main>
+
+<!-- 01 产品 -->
+<section class="sec" id="products">
+  <div class="s-head rv">
+    <div>
+      <div class="s-title"><span class="s-no">01</span><h2>产品</h2><span class="s-cnt">15 项</span></div>
+      <p class="s-desc">小黑喵应用族 + 蓝灵工作台。每个卡片直连仓库、官网与 Releases。</p>
+    </div>
+    <div class="s-media">
+      <img src="assets/cat.jpg" alt="夜间桌面与黑猫">
+      <div class="cap"><span>L1 / MEOW SERIES</span><span>2026</span></div>
+    </div>
+  </div>
+
+  <div class="bento rv">
+    <!-- P-01 featured -->
+    <div class="pcard big pic" data-s="小黑喵光学宝典 meow-optics 光学 安卓 apk v1.1 官网" data-t="小黑喵光学宝典" data-c="产品" data-u="https://alice-p197.github.io/meow-optics/">
+      <div class="bg"><img src="assets/phone.jpg" alt="手机投射光学光路"></div>
+      <div class="inner">
+        <div class="p-top"><span class="id">P-01 / 光学宝典</span><span class="ver">v1.1 · APK</span></div>
+        <a class="p-cn" href="https://alice-p197.github.io/meow-optics/" target="_blank" rel="noopener">小黑喵光学宝典</a>
+        <a class="p-en" href="https://github.com/Alice-P197/meow-optics" target="_blank" rel="noopener">github.com/Alice-P197/meow-optics</a>
+        <div class="p-d">光学设计与仿真工作台。安卓客户端 + 光屿服务端，官网即安装包分发页。</div>
+        <div class="p-f">
+          <a class="pill" href="https://alice-p197.github.io/meow-optics/" target="_blank" rel="noopener">官网</a>
+          <a class="pill" href="https://github.com/Alice-P197/meow-optics/releases" target="_blank" rel="noopener">Releases</a>
+          <a class="pill" href="https://github.com/Alice-P197/Meow-optics-V2" target="_blank" rel="noopener">V2 仓库</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- P-08 BlueSpirit photo -->
+    <div class="pcard big pic" data-s="蓝灵 BlueSpirit 光学设计 optiland v1.2.0 安装包" data-t="蓝灵 BlueSpirit" data-c="产品" data-u="https://alice-p197.github.io/BlueSpirit/">
+      <div class="bg"><img src="assets/lens.jpg" alt="光学镜头元件"></div>
+      <div class="inner">
+        <div class="p-top"><span class="id">P-08 / 蓝灵</span><span class="ver">v1.2.0 · EXE</span></div>
+        <a class="p-cn" href="https://alice-p197.github.io/BlueSpirit/" target="_blank" rel="noopener">蓝灵 BlueSpirit</a>
+        <a class="p-en" href="https://github.com/Alice-P197/BlueSpirit" target="_blank" rel="noopener">github.com/Alice-P197/BlueSpirit</a>
+        <div class="p-d">AI 光学设计工作台：Optiland、镜头库、光场调控与专用设计 Agent。含 Windows 安装包与 SHA256 校验。</div>
+        <div class="p-f">
+          <a class="pill" href="https://alice-p197.github.io/BlueSpirit/" target="_blank" rel="noopener">官网</a>
+          <a class="pill" href="https://github.com/Alice-P197/BlueSpirit/releases" target="_blank" rel="noopener">Releases</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard" data-s="光学宝典 V2 光屿 服务端 Meow-optics-V2 v151 apk" data-t="光学宝典 V2 · 光屿" data-c="产品" data-u="https://github.com/Alice-P197/Meow-optics-V2">
+      <div class="p-top"><span class="id">P-02</span><span class="ver">v151-test64</span></div>
+      <a class="p-cn" href="https://github.com/Alice-P197/Meow-optics-V2" target="_blank" rel="noopener">光学宝典 V2 · 光屿</a>
+      <a class="p-en" href="https://github.com/Alice-P197/Meow-optics-V2" target="_blank" rel="noopener">Meow-optics-V2</a>
+      <div class="p-d">Android 客户端 + 光屿服务端，双端安装包同仓发布。</div>
+      <div class="p-f"><a class="pill" href="https://github.com/Alice-P197/Meow-optics-V2/releases" target="_blank" rel="noopener">Releases</a><span class="pill x">源码私有</span></div>
+    </div>
+
+    <div class="pcard" data-s="小黑喵聊天 meowchat 聊天 v3.6.4 apk" data-t="小黑喵聊天" data-c="产品" data-u="https://alice-p197.github.io/meowchat/">
+      <div class="p-top"><span class="id">P-03</span><span class="ver">v3.6.4 · APK</span></div>
+      <a class="p-cn" href="https://alice-p197.github.io/meowchat/" target="_blank" rel="noopener">小黑喵聊天</a>
+      <a class="p-en" href="https://github.com/Alice-P197/meowchat" target="_blank" rel="noopener">meowchat</a>
+      <div class="p-d">多模型接入的聊天客户端，桌面与移动端同源。</div>
+      <div class="p-f"><a class="pill" href="https://alice-p197.github.io/meowchat/" target="_blank" rel="noopener">官网</a><a class="pill" href="https://github.com/Alice-P197/meowchat/releases" target="_blank" rel="noopener">Releases</a></div>
+    </div>
+
+    <div class="pcard" data-s="小黑喵阅读器 xiaohimiao-reader markdown latex windows v1.0.0" data-t="小黑喵阅读器" data-c="产品" data-u="https://alice-p197.github.io/xiaohimiao-reader/">
+      <div class="p-top"><span class="id">P-04</span><span class="ver">v1.0.0 · EXE</span></div>
+      <a class="p-cn" href="https://alice-p197.github.io/xiaohimiao-reader/" target="_blank" rel="noopener">小黑喵阅读器</a>
+      <a class="p-en" href="https://github.com/Alice-P197/xiaohimiao-reader" target="_blank" rel="noopener">xiaohimiao-reader</a>
+      <div class="p-d">Windows Markdown 阅读器：多标签、目录、LaTeX、源码模式。</div>
+      <div class="p-f"><a class="pill" href="https://alice-p197.github.io/xiaohimiao-reader/" target="_blank" rel="noopener">官网</a><a class="pill" href="https://github.com/Alice-P197/xiaohimiao-reader/releases" target="_blank" rel="noopener">Releases</a></div>
+    </div>
+
+    <div class="pcard" data-s="喵小盒 miaoxiao 安卓 桌面 黑猫 v3.10.1" data-t="喵小盒" data-c="产品" data-u="https://alice-p197.github.io/miaoxiao/">
+      <div class="p-top"><span class="id">P-05</span><span class="ver">v3.10.1 · APK</span></div>
+      <a class="p-cn" href="https://alice-p197.github.io/miaoxiao/" target="_blank" rel="noopener">喵小盒</a>
+      <a class="p-en" href="https://github.com/Alice-P197/miaoxiao" target="_blank" rel="noopener">miaoxiao</a>
+      <div class="p-d">Android 桌面悬浮黑猫：日报周报、HTML 预览、PDF。</div>
+      <div class="p-f"><a class="pill" href="https://alice-p197.github.io/miaoxiao/" target="_blank" rel="noopener">官网</a><a class="pill" href="https://github.com/Alice-P197/miaoxiao/releases" target="_blank" rel="noopener">Releases</a></div>
+    </div>
+
+    <div class="pcard" data-s="小黑喵创作台 blackcat-studio 公众号 markdown v3.0.0" data-t="小黑喵创作台" data-c="产品" data-u="https://alice-p197.github.io/blackcat-studio/">
+      <div class="p-top"><span class="id">P-06</span><span class="ver">v3.0.0</span></div>
+      <a class="p-cn" href="https://alice-p197.github.io/blackcat-studio/" target="_blank" rel="noopener">小黑喵创作台</a>
+      <a class="p-en" href="https://github.com/Alice-P197/blackcat-studio" target="_blank" rel="noopener">blackcat-studio</a>
+      <div class="p-d">公众号 Markdown 排版：多主题、LaTeX、代码高亮、一键复制。</div>
+      <div class="p-f"><a class="pill" href="https://alice-p197.github.io/blackcat-studio/" target="_blank" rel="noopener">官网</a><a class="pill" href="https://github.com/Alice-P197/blackcat-studio/releases" target="_blank" rel="noopener">Releases</a></div>
+    </div>
+
+    <div class="pcard" data-s="小黑喵工作台 xiaoheimiao-workbench windows v1.1" data-t="小黑喵工作台" data-c="产品" data-u="https://github.com/Alice-P197/xiaoheimiao-workbench">
+      <div class="p-top"><span class="id">P-07</span><span class="ver">v1.1 · EXE</span></div>
+      <a class="p-cn" href="https://github.com/Alice-P197/xiaoheimiao-workbench" target="_blank" rel="noopener">小黑喵工作台</a>
+      <a class="p-en" href="https://github.com/Alice-P197/xiaoheimiao-workbench" target="_blank" rel="noopener">xiaoheimiao-workbench</a>
+      <div class="p-d">暖色黑喵主题的 Windows 效率工作台，单文件运行。</div>
+      <div class="p-f"><a class="pill" href="https://github.com/Alice-P197/xiaoheimiao-workbench/releases" target="_blank" rel="noopener">Releases</a></div>
+    </div>
+
+    <div class="pcard" data-s="智光计算 小程序 meow-optics-miniprogram 光学" data-t="智光计算 · 光学小程序" data-c="产品" data-u="https://github.com/Alice-P197/meow-optics-miniprogram">
+      <div class="p-top"><span class="id">P-09</span><span class="ver">小程序</span></div>
+      <a class="p-cn" href="https://github.com/Alice-P197/meow-optics-miniprogram" target="_blank" rel="noopener">智光计算</a>
+      <a class="p-en" href="https://github.com/Alice-P197/meow-optics-miniprogram" target="_blank" rel="noopener">meow-optics-miniprogram</a>
+      <div class="p-d">光学小程序：手册 + 计算器 + 规则式助手。</div>
+      <div class="p-f"><a class="pill" href="https://github.com/Alice-P197/meow-optics-miniprogram" target="_blank" rel="noopener">仓库</a></div>
+    </div>
+
+    <div class="pcard" data-s="桌面 HTML 编辑器 HTML-editor v1.0.0 预览" data-t="桌面 HTML 编辑器" data-c="产品" data-u="https://alice-p197.github.io/HTML-editor/">
+      <div class="p-top"><span class="id">P-10</span><span class="ver">v1.0.0</span></div>
+      <a class="p-cn" href="https://alice-p197.github.io/HTML-editor/" target="_blank" rel="noopener">桌面 HTML 编辑器</a>
+      <a class="p-en" href="https://github.com/Alice-P197/HTML-editor" target="_blank" rel="noopener">HTML-editor</a>
+      <div class="p-d">实时预览，预览区内可直接所见即所得编辑。</div>
+      <div class="p-f"><a class="pill" href="https://alice-p197.github.io/HTML-editor/" target="_blank" rel="noopener">官网</a><a class="pill" href="https://github.com/Alice-P197/HTML-editor/releases" target="_blank" rel="noopener">Releases</a></div>
+    </div>
+
+    <div class="pcard" data-s="readMD markdown 阅读器 ocr 网页转 md" data-t="readMD" data-c="产品" data-u="https://github.com/Alice-P197/readMD">
+      <div class="p-top"><span class="id">P-11</span><span class="ver">轻量版</span></div>
+      <a class="p-cn" href="https://github.com/Alice-P197/readMD" target="_blank" rel="noopener">readMD</a>
+      <a class="p-en" href="https://github.com/Alice-P197/readMD" target="_blank" rel="noopener">readMD</a>
+      <div class="p-d">秒开渲染、自动纠错、扫描 OCR、网页转 Markdown。</div>
+      <div class="p-f"><a class="pill" href="https://github.com/Alice-P197/readMD" target="_blank" rel="noopener">仓库</a></div>
+    </div>
+
+    <div class="pcard" data-s="迅捷软件 xunjie 日记 截图 v1.0.0 nexusai" data-t="迅捷软件 · 桌面工具集" data-c="产品" data-u="https://github.com/Alice-P197/xunjie-software">
+      <div class="p-top"><span class="id">P-12</span><span class="ver">v1.0.0</span></div>
+      <a class="p-cn" href="https://github.com/Alice-P197/xunjie-software" target="_blank" rel="noopener">迅捷软件 · 工具集</a>
+      <a class="p-en" href="https://github.com/Alice-P197/xunjie-software" target="_blank" rel="noopener">xunjie-software</a>
+      <div class="p-d">NexusAI、日记桌面、截图工具三个单文件程序。</div>
+      <div class="p-f"><a class="pill" href="https://github.com/Alice-P197/xunjie-software/releases" target="_blank" rel="noopener">Releases</a></div>
+    </div>
+
+    <div class="pcard" data-s="DeepSeek 终端 deepseek-terminal apk v1.0.0" data-t="DeepSeek 终端" data-c="产品" data-u="https://github.com/Alice-P197/deepseek-terminal">
+      <div class="p-top"><span class="id">P-13</span><span class="ver">v1.0.0 · APK</span></div>
+      <a class="p-cn" href="https://github.com/Alice-P197/deepseek-terminal" target="_blank" rel="noopener">DeepSeek 终端</a>
+      <a class="p-en" href="https://github.com/Alice-P197/deepseek-terminal" target="_blank" rel="noopener">deepseek-terminal</a>
+      <div class="p-d">安卓端命令行风格客户端。</div>
+      <div class="p-f"><a class="pill" href="https://github.com/Alice-P197/deepseek-terminal/releases" target="_blank" rel="noopener">Releases</a></div>
+    </div>
+
+    <div class="pcard" data-s="猫咪治愈角 cat-healing dsh 组件 12 只猫" data-t="猫咪治愈角" data-c="产品" data-u="https://github.com/Alice-P197/cat-healing">
+      <div class="p-top"><span class="id">P-14</span><span class="ver">组件</span></div>
+      <a class="p-cn" href="https://github.com/Alice-P197/cat-healing" target="_blank" rel="noopener">猫咪治愈角</a>
+      <a class="p-en" href="https://github.com/Alice-P197/cat-healing" target="_blank" rel="noopener">cat-healing</a>
+      <div class="p-d">DSH Web 角落小猫：12 只猫、可拖拽、离线兜底。</div>
+      <div class="p-f"><a class="pill" href="https://github.com/Alice-P197/cat-healing" target="_blank" rel="noopener">仓库</a></div>
+    </div>
+
+    <div class="pcard" data-s="罗小黑桌面宠物 luoxiaohei desktop pet" data-t="罗小黑桌面宠物" data-c="产品" data-u="https://github.com/Alice-P197/luoxiaohei-desktop-pet">
+      <div class="p-top"><span class="id">P-15</span><span class="ver">桌面</span></div>
+      <a class="p-cn" href="https://github.com/Alice-P197/luoxiaohei-desktop-pet" target="_blank" rel="noopener">罗小黑桌面宠物</a>
+      <a class="p-en" href="https://github.com/Alice-P197/luoxiaohei-desktop-pet" target="_blank" rel="noopener">luoxiaohei-desktop-pet</a>
+      <div class="p-d">桌面常驻小黑的早期版本，后续并入喵小盒。</div>
+      <div class="p-f"><a class="pill" href="https://github.com/Alice-P197/luoxiaohei-desktop-pet" target="_blank" rel="noopener">仓库</a></div>
+    </div>
+    <a class="pcard outro" href="https://github.com/Alice-P197?tab=repositories" target="_blank" rel="noopener" data-s="全部仓库 github repositories 44" data-t="全部仓库" data-c="产品" data-u="https://github.com/Alice-P197?tab=repositories">
+      <div class="o-num">44</div>
+      <div class="o-tx"><b>全部仓库</b><span>REPOSITORIES · GITHUB</span></div>
+      <span class="o-arrow">↗</span>
+    </a>
+  </div>
+</section>
+
+<div class="strip rv">
+  <img src="assets/diff.jpg" alt="激光衍射条纹">
+  <div class="veil"></div>
+  <div class="in">
+    <div>
+      <h3>计算光学内核</h3>
+      <p>IFTA / ABCD / COLLINS / SLM / VORTEX / DOE</p>
+    </div>
+    <div class="big">13<i>REPOS</i></div>
   </div>
 </div>
 
-<header class="head wrap">
-  <div class="kicker">Optics · Deep Learning · Reproducible Tools</div>
-  <h1>计算光学资源索引</h1>
-  <p class="sub">
-    汇总衍射传播、相位反演、光束整形与深度学习方向的公开工具、复现记录与教学材料。
-  </p>
-</header>
-
-<main>
-  <section class="sec wrap" id="sites">
-    <div class="sec-h">
-      <h2>站点</h2>
-      <span class="n">Published · GitHub Pages</span>
+<!-- 02 仓库 -->
+<section class="sec" id="repos">
+  <div class="s-head rv">
+    <div>
+      <div class="s-title"><span class="s-no">02</span><h2>仓库</h2><span class="s-cnt">44 个可访问</span></div>
+      <p class="s-desc">全部有效公开仓库，按用途分四组。左为中文名与仓库标识，右为版本/语言与最近更新日期；整行可点，直达仓库。</p>
     </div>
-    <div class="cards" id="siteCards"></div>
-  </section>
-
-  <hr>
-
-  <section class="sec wrap" id="repos">
-    <div class="sec-h">
-      <h2>代码仓库</h2>
-      <span class="n">public repositories · by topic</span>
+    <div class="s-media">
+      <img src="assets/desk.jpg" alt="夜间书桌与资料" loading="lazy">
+      <div class="cap"><span>PUBLIC REPOS</span><span>44 / 48</span></div>
     </div>
-    <div class="cols" id="repoCols"></div>
-  </section>
+  </div>
+
+  <div class="catblock rv">
+    <div class="cathead"><span class="dot" style="background:var(--cy)"></span><h4>应用 · 产品</h4><span class="n">15 个仓库</span><span class="rule"></span></div>
+    <div class="rows">
+      <a class="row" href="https://github.com/Alice-P197/meow-optics" target="_blank" rel="noopener" data-s="小黑喵光学宝典 meow-optics v1.1" data-t="小黑喵光学宝典" data-c="应用 · 产品">
+        <span class="cn"><span class="nm">小黑喵光学宝典</span><span class="repo">meow-optics</span></span>
+        <span class="meta v">v1.1</span><span class="meta date">11-26</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/Meow-optics-V2" target="_blank" rel="noopener" data-s="光学宝典 V2 · 光屿 Meow-optics-V2 v151-test64" data-t="光学宝典 V2 · 光屿" data-c="应用 · 产品">
+        <span class="cn"><span class="nm">光学宝典 V2 · 光屿</span><span class="repo">Meow-optics-V2</span></span>
+        <span class="meta v">v151-test64</span><span class="meta date">11-17</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/meow-optics-miniprogram" target="_blank" rel="noopener" data-s="智光计算 · 光学小程序 meow-optics-miniprogram 小程序" data-t="智光计算 · 光学小程序" data-c="应用 · 产品">
+        <span class="cn"><span class="nm">智光计算 · 光学小程序</span><span class="repo">meow-optics-miniprogram</span></span>
+        <span class="meta">小程序</span><span class="meta date">11-10</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/meowchat" target="_blank" rel="noopener" data-s="小黑喵聊天 meowchat v3.6.4" data-t="小黑喵聊天" data-c="应用 · 产品">
+        <span class="cn"><span class="nm">小黑喵聊天</span><span class="repo">meowchat</span></span>
+        <span class="meta v">v3.6.4</span><span class="meta date">11-27</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/xiaohimiao-reader" target="_blank" rel="noopener" data-s="小黑喵阅读器 xiaohimiao-reader v1.0.0" data-t="小黑喵阅读器" data-c="应用 · 产品">
+        <span class="cn"><span class="nm">小黑喵阅读器</span><span class="repo">xiaohimiao-reader</span></span>
+        <span class="meta v">v1.0.0</span><span class="meta date">11-23</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/miaoxiao" target="_blank" rel="noopener" data-s="喵小盒 miaoxiao v3.10.1" data-t="喵小盒" data-c="应用 · 产品">
+        <span class="cn"><span class="nm">喵小盒</span><span class="repo">miaoxiao</span></span>
+        <span class="meta v">v3.10.1</span><span class="meta date">11-16</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/blackcat-studio" target="_blank" rel="noopener" data-s="小黑喵创作台 blackcat-studio v3.0.0" data-t="小黑喵创作台" data-c="应用 · 产品">
+        <span class="cn"><span class="nm">小黑喵创作台</span><span class="repo">blackcat-studio</span></span>
+        <span class="meta v">v3.0.0</span><span class="meta date">11-06</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/xiaoheimiao-workbench" target="_blank" rel="noopener" data-s="小黑喵工作台 xiaoheimiao-workbench v1.1" data-t="小黑喵工作台" data-c="应用 · 产品">
+        <span class="cn"><span class="nm">小黑喵工作台</span><span class="repo">xiaoheimiao-workbench</span></span>
+        <span class="meta v">v1.1</span><span class="meta date">10-20</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/BlueSpirit" target="_blank" rel="noopener" data-s="蓝灵 BlueSpirit BlueSpirit v1.2.0" data-t="蓝灵 BlueSpirit" data-c="应用 · 产品">
+        <span class="cn"><span class="nm">蓝灵 BlueSpirit</span><span class="repo">BlueSpirit</span></span>
+        <span class="meta v">v1.2.0</span><span class="meta date">11-10</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/readMD" target="_blank" rel="noopener" data-s="readMD readMD 轻量版" data-t="readMD" data-c="应用 · 产品">
+        <span class="cn"><span class="nm">readMD</span><span class="repo">readMD</span></span>
+        <span class="meta">轻量版</span><span class="meta date">08-18</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/HTML-editor" target="_blank" rel="noopener" data-s="桌面 HTML 编辑器 HTML-editor v1.0.0" data-t="桌面 HTML 编辑器" data-c="应用 · 产品">
+        <span class="cn"><span class="nm">桌面 HTML 编辑器</span><span class="repo">HTML-editor</span></span>
+        <span class="meta v">v1.0.0</span><span class="meta date">11-21</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/luoxiaohei-desktop-pet" target="_blank" rel="noopener" data-s="罗小黑桌面宠物 luoxiaohei-desktop-pet 桌面" data-t="罗小黑桌面宠物" data-c="应用 · 产品">
+        <span class="cn"><span class="nm">罗小黑桌面宠物</span><span class="repo">luoxiaohei-desktop-pet</span></span>
+        <span class="meta">桌面</span><span class="meta date">08-11</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/cat-healing" target="_blank" rel="noopener" data-s="猫咪治愈角 cat-healing 组件" data-t="猫咪治愈角" data-c="应用 · 产品">
+        <span class="cn"><span class="nm">猫咪治愈角</span><span class="repo">cat-healing</span></span>
+        <span class="meta">组件</span><span class="meta date">08-15</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/xunjie-software" target="_blank" rel="noopener" data-s="迅捷软件 · 工具集 xunjie-software v1.0.0" data-t="迅捷软件 · 工具集" data-c="应用 · 产品">
+        <span class="cn"><span class="nm">迅捷软件 · 工具集</span><span class="repo">xunjie-software</span></span>
+        <span class="meta v">v1.0.0</span><span class="meta date">08-11</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/deepseek-terminal" target="_blank" rel="noopener" data-s="DeepSeek 终端 deepseek-terminal v1.0.0" data-t="DeepSeek 终端" data-c="应用 · 产品">
+        <span class="cn"><span class="nm">DeepSeek 终端</span><span class="repo">deepseek-terminal</span></span>
+        <span class="meta v">v1.0.0</span><span class="meta date">08-12</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="catblock rv">
+    <div class="cathead"><span class="dot" style="background:var(--lime)"></span><h4>科研 · 光学仿真与复现</h4><span class="n">13 个仓库</span><span class="rule"></span></div>
+    <div class="rows">
+      <a class="row" href="https://github.com/Alice-P197/literature-archive" target="_blank" rel="noopener" data-s="文献档案馆 literature-archive v1.0.0" data-t="文献档案馆" data-c="科研 · 光学仿真与复现">
+        <span class="cn"><span class="nm">文献档案馆</span><span class="repo">literature-archive</span></span>
+        <span class="meta v">v1.0.0</span><span class="meta date">11-06</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/doe-image-reconstruction" target="_blank" rel="noopener" data-s="纯相位 DOE 图像重建 doe-image-reconstruction Python" data-t="纯相位 DOE 图像重建" data-c="科研 · 光学仿真与复现">
+        <span class="cn"><span class="nm">纯相位 DOE 图像重建</span><span class="repo">doe-image-reconstruction</span></span>
+        <span class="meta">Python</span><span class="meta date">11-18</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/slm-phase-optimization" target="_blank" rel="noopener" data-s="SLM 螺旋轴锥相位优化 slm-phase-optimization MATLAB" data-t="SLM 螺旋轴锥相位优化" data-c="科研 · 光学仿真与复现">
+        <span class="cn"><span class="nm">SLM 螺旋轴锥相位优化</span><span class="repo">slm-phase-optimization</span></span>
+        <span class="meta">MATLAB</span><span class="meta date">10-21</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/collins_equation" target="_blank" rel="noopener" data-s="Collins 衍射积分工具箱 collins_equation MATLAB" data-t="Collins 衍射积分工具箱" data-c="科研 · 光学仿真与复现">
+        <span class="cn"><span class="nm">Collins 衍射积分工具箱</span><span class="repo">collins_equation</span></span>
+        <span class="meta">MATLAB</span><span class="meta date">10-21</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/laser-cavity-analysis" target="_blank" rel="noopener" data-s="激光谐振腔 ABCD laser-cavity-analysis MATLAB" data-t="激光谐振腔 ABCD" data-c="科研 · 光学仿真与复现">
+        <span class="cn"><span class="nm">激光谐振腔 ABCD</span><span class="repo">laser-cavity-analysis</span></span>
+        <span class="meta">MATLAB</span><span class="meta date">09-18</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/fresnel-diffraction-matlab" target="_blank" rel="noopener" data-s="菲涅尔衍射三算法 fresnel-diffraction-matlab MATLAB" data-t="菲涅尔衍射三算法" data-c="科研 · 光学仿真与复现">
+        <span class="cn"><span class="nm">菲涅尔衍射三算法</span><span class="repo">fresnel-diffraction-matlab</span></span>
+        <span class="meta">MATLAB</span><span class="meta date">10-21</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/petal-mode-laser" target="_blank" rel="noopener" data-s="花瓣模激光 petal-mode-laser MATLAB" data-t="花瓣模激光" data-c="科研 · 光学仿真与复现">
+        <span class="cn"><span class="nm">花瓣模激光</span><span class="repo">petal-mode-laser</span></span>
+        <span class="meta">MATLAB</span><span class="meta date">10-21</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/rotational-doppler-vortex-detection" target="_blank" rel="noopener" data-s="涡旋光旋转多普勒 rotational-doppler-vortex-detection MATLAB" data-t="涡旋光旋转多普勒" data-c="科研 · 光学仿真与复现">
+        <span class="cn"><span class="nm">涡旋光旋转多普勒</span><span class="repo">rotational-doppler-vortex-detection</span></span>
+        <span class="meta">MATLAB</span><span class="meta date">10-21</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/double-phase-encoding-vortex-array" target="_blank" rel="noopener" data-s="双相位编码涡旋阵列 double-phase-encoding-vortex-array MATLAB" data-t="双相位编码涡旋阵列" data-c="科研 · 光学仿真与复现">
+        <span class="cn"><span class="nm">双相位编码涡旋阵列</span><span class="repo">double-phase-encoding-vortex-array</span></span>
+        <span class="meta">MATLAB</span><span class="meta date">10-21</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/Triplet_FOV30" target="_blank" rel="noopener" data-s="Cooke 三片式镜头 Triplet_FOV30 Python" data-t="Cooke 三片式镜头" data-c="科研 · 光学仿真与复现">
+        <span class="cn"><span class="nm">Cooke 三片式镜头</span><span class="repo">Triplet_FOV30</span></span>
+        <span class="meta">Python</span><span class="meta date">08-25</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/waterfall-plot" target="_blank" rel="noopener" data-s="Nature 风格光谱瀑布图 waterfall-plot Python" data-t="Nature 风格光谱瀑布图" data-c="科研 · 光学仿真与复现">
+        <span class="cn"><span class="nm">Nature 风格光谱瀑布图</span><span class="repo">waterfall-plot</span></span>
+        <span class="meta">Python</span><span class="meta date">08-16</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/matlab-plot-schematics-toolkits" target="_blank" rel="noopener" data-s="MATLAB 绘图工具集 26 函数 matlab-plot-schematics-toolkits MATLAB" data-t="MATLAB 绘图工具集 26 函数" data-c="科研 · 光学仿真与复现">
+        <span class="cn"><span class="nm">MATLAB 绘图工具集 26 函数</span><span class="repo">matlab-plot-schematics-toolkits</span></span>
+        <span class="meta">MATLAB</span><span class="meta date">08-15</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/MATLAB_for_Physics_Education" target="_blank" rel="noopener" data-s="物理教学 MATLAB 库 MATLAB_for_Physics_Education MATLAB" data-t="物理教学 MATLAB 库" data-c="科研 · 光学仿真与复现">
+        <span class="cn"><span class="nm">物理教学 MATLAB 库</span><span class="repo">MATLAB_for_Physics_Education</span></span>
+        <span class="meta">MATLAB</span><span class="meta date">09-14</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="catblock rv">
+    <div class="cathead"><span class="dot" style="background:var(--mag)"></span><h4>站点 · 知识与内容</h4><span class="n">8 个仓库</span><span class="rule"></span></div>
+    <div class="rows">
+      <a class="row" href="https://github.com/Alice-P197/alice-p197.github.io" target="_blank" rel="noopener" data-s="个人主页 alice-p197.github.io HTML" data-t="个人主页" data-c="站点 · 知识与内容">
+        <span class="cn"><span class="nm">个人主页</span><span class="repo">alice-p197.github.io</span></span>
+        <span class="meta">HTML</span><span class="meta date">11-06</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/optical-engineer-jobs" target="_blank" rel="noopener" data-s="光学就业网 optical-engineer-jobs v2.0.0" data-t="光学就业网" data-c="站点 · 知识与内容">
+        <span class="cn"><span class="nm">光学就业网</span><span class="repo">optical-engineer-jobs</span></span>
+        <span class="meta v">v2.0.0</span><span class="meta date">11-06</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/deep-learning-site" target="_blank" rel="noopener" data-s="深度学习学习站 deep-learning-site HTML" data-t="深度学习学习站" data-c="站点 · 知识与内容">
+        <span class="cn"><span class="nm">深度学习学习站</span><span class="repo">deep-learning-site</span></span>
+        <span class="meta">HTML</span><span class="meta date">11-06</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/black-cat-physics-lab" target="_blank" rel="noopener" data-s="智慧物理实验室 black-cat-physics-lab HTML" data-t="智慧物理实验室" data-c="站点 · 知识与内容">
+        <span class="cn"><span class="nm">智慧物理实验室</span><span class="repo">black-cat-physics-lab</span></span>
+        <span class="meta">HTML</span><span class="meta date">11-06</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/ds_prime" target="_blank" rel="noopener" data-s="DS Prime ds_prime HTML" data-t="DS Prime" data-c="站点 · 知识与内容">
+        <span class="cn"><span class="nm">DS Prime</span><span class="repo">ds_prime</span></span>
+        <span class="meta">HTML</span><span class="meta date">11-06</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/paper-repro-lab" target="_blank" rel="noopener" data-s="论文复现实验室旧址 paper-repro-lab HTML" data-t="论文复现实验室旧址" data-c="站点 · 知识与内容">
+        <span class="cn"><span class="nm">论文复现实验室旧址</span><span class="repo">paper-repro-lab</span></span>
+        <span class="meta">HTML</span><span class="meta date">11-06</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/auto_sender_docs" target="_blank" rel="noopener" data-s="自动投递文档 auto_sender_docs Docs" data-t="自动投递文档" data-c="站点 · 知识与内容">
+        <span class="cn"><span class="nm">自动投递文档</span><span class="repo">auto_sender_docs</span></span>
+        <span class="meta">Docs</span><span class="meta date">08-12</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/zhihu-publisher-full" target="_blank" rel="noopener" data-s="知乎发布器 zhihu-publisher-full Python" data-t="知乎发布器" data-c="站点 · 知识与内容">
+        <span class="cn"><span class="nm">知乎发布器</span><span class="repo">zhihu-publisher-full</span></span>
+        <span class="meta">Python</span><span class="meta date">08-15</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="catblock rv">
+    <div class="cathead"><span class="dot" style="background:var(--amber)"></span><h4>工具 · 网关、技能与打包</h4><span class="n">8 个仓库</span><span class="rule"></span></div>
+    <div class="rows">
+      <a class="row" href="https://github.com/Alice-P197/deepseek-lan-gateway" target="_blank" rel="noopener" data-s="DeepSeek 局域网网关 deepseek-lan-gateway v1.0.0" data-t="DeepSeek 局域网网关" data-c="工具 · 网关、技能与打包">
+        <span class="cn"><span class="nm">DeepSeek 局域网网关</span><span class="repo">deepseek-lan-gateway</span></span>
+        <span class="meta v">v1.0.0</span><span class="meta date">11-08</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/dsh-skills" target="_blank" rel="noopener" data-s="DSH 技能包 dsh-skills Skill" data-t="DSH 技能包" data-c="工具 · 网关、技能与打包">
+        <span class="cn"><span class="nm">DSH 技能包</span><span class="repo">dsh-skills</span></span>
+        <span class="meta">Skill</span><span class="meta date">08-18</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/dsh-companion-kit" target="_blank" rel="noopener" data-s="DSH 桌面伴侣 dsh-companion-kit JS" data-t="DSH 桌面伴侣" data-c="工具 · 网关、技能与打包">
+        <span class="cn"><span class="nm">DSH 桌面伴侣</span><span class="repo">dsh-companion-kit</span></span>
+        <span class="meta">JS</span><span class="meta date">08-15</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/gesture_interaction" target="_blank" rel="noopener" data-s="手势交互 gesture_interaction JS" data-t="手势交互" data-c="工具 · 网关、技能与打包">
+        <span class="cn"><span class="nm">手势交互</span><span class="repo">gesture_interaction</span></span>
+        <span class="meta">JS</span><span class="meta date">08-11</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/img2threejs" target="_blank" rel="noopener" data-s="图片转 3D img2threejs JS" data-t="图片转 3D" data-c="工具 · 网关、技能与打包">
+        <span class="cn"><span class="nm">图片转 3D</span><span class="repo">img2threejs</span></span>
+        <span class="meta">JS</span><span class="meta date">08-11</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/web-to-android-apk-skill" target="_blank" rel="noopener" data-s="网页转 APK 技能 web-to-android-apk-skill Skill" data-t="网页转 APK 技能" data-c="工具 · 网关、技能与打包">
+        <span class="cn"><span class="nm">网页转 APK 技能</span><span class="repo">web-to-android-apk-skill</span></span>
+        <span class="meta">Skill</span><span class="meta date">08-15</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/web-to-windows-desktop-skill" target="_blank" rel="noopener" data-s="网页转桌面端技能 web-to-windows-desktop-skill Skill" data-t="网页转桌面端技能" data-c="工具 · 网关、技能与打包">
+        <span class="cn"><span class="nm">网页转桌面端技能</span><span class="repo">web-to-windows-desktop-skill</span></span>
+        <span class="meta">Skill</span><span class="meta date">08-15</span>
+      </a>
+      <a class="row" href="https://github.com/Alice-P197/workbench" target="_blank" rel="noopener" data-s="工作台 · 归档 workbench v1.0" data-t="工作台 · 归档" data-c="工具 · 网关、技能与打包">
+        <span class="cn"><span class="nm">工作台 · 归档</span><span class="repo">workbench</span></span>
+        <span class="meta v">v1.0</span><span class="meta date">08-15</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="note rv">统计口径：<b>48</b> 个仓库 = 45 公开 + 3 私有；公开仓库中 1 个创建失败的空占位（<b>-</b>）不计入。上表为 <b>44</b> 个可访问仓库，私有仓（光学宝典开发仓、蓝灵源码仓、HTML 编辑器归档仓）只保留名称不链接。数据采集 2026-11-28。</div>
+</section>
+
+<!-- 03 站点 -->
+<section class="sec" id="sites">
+  <div class="s-head rv">
+    <div>
+      <div class="s-title"><span class="s-no">03</span><h2>站点</h2><span class="s-cnt">15 在线</span></div>
+      <p class="s-desc">GitHub Pages 全量清单，全部于 2026-11-28 探测返回 200。</p>
+    </div>
+    <div class="s-media">
+      <img src="assets/server.jpg" alt="服务器与光纤">
+      <div class="cap"><span>GITHUB PAGES</span><span>200 OK</span></div>
+    </div>
+  </div>
+
+  <div class="sites rv">
+    <a class="site wide" href="https://alice-p197.github.io/" target="_blank" rel="noopener" data-s="个人主页 alice-p197 github io 索引" data-t="个人主页" data-c="站点">
+      <div class="st"><span>S-00</span><span class="live"><i></i>LIVE</span></div>
+      <div class="nm">个人主页</div><div class="u">/</div><div class="dd">整站的入口页：仓库分组、站点清单与最近更新。</div>
+    </a>
+    <a class="site" href="https://alice-p197.github.io/meow-optics/" target="_blank" rel="noopener" data-s="小黑喵光学宝典 meow-optics 官网 apk" data-t="小黑喵光学宝典" data-c="站点">
+      <div class="st"><span>S-01</span><span class="live"><i></i>LIVE</span></div>
+      <div class="nm">小黑喵光学宝典</div><div class="u">/meow-optics</div><div class="dd">官网 + 安卓安装包。</div>
+    </a>
+    <a class="site" href="https://alice-p197.github.io/meowchat/" target="_blank" rel="noopener" data-s="小黑喵聊天 meowchat 官网 v3.6.4" data-t="小黑喵聊天" data-c="站点">
+      <div class="st"><span>S-02</span><span class="live"><i></i>LIVE</span></div>
+      <div class="nm">小黑喵聊天</div><div class="u">/meowchat</div><div class="dd">v3.6.4 APK 下载。</div>
+    </a>
+    <a class="site" href="https://alice-p197.github.io/xiaohimiao-reader/" target="_blank" rel="noopener" data-s="小黑喵阅读器 xiaohimiao reader 官网" data-t="小黑喵阅读器" data-c="站点">
+      <div class="st"><span>S-03</span><span class="live"><i></i>LIVE</span></div>
+      <div class="nm">小黑喵阅读器</div><div class="u">/xiaohimiao-reader</div><div class="dd">Windows 安装包。</div>
+    </a>
+    <a class="site" href="https://alice-p197.github.io/miaoxiao/" target="_blank" rel="noopener" data-s="喵小盒 miaoxiao 官网 v3.10.1" data-t="喵小盒" data-c="站点">
+      <div class="st"><span>S-04</span><span class="live"><i></i>LIVE</span></div>
+      <div class="nm">喵小盒</div><div class="u">/miaoxiao</div><div class="dd">v3.10.1 APK。</div>
+    </a>
+    <a class="site" href="https://alice-p197.github.io/BlueSpirit/" target="_blank" rel="noopener" data-s="蓝灵 BlueSpirit 官网 安装包 v1.2.0" data-t="蓝灵 BlueSpirit" data-c="站点">
+      <div class="st"><span>S-05</span><span class="live"><i></i>LIVE</span></div>
+      <div class="nm">蓝灵 BlueSpirit</div><div class="u">/BlueSpirit</div><div class="dd">v1.2.0 安装包 + 校验和。</div>
+    </a>
+    <a class="site" href="https://alice-p197.github.io/blackcat-studio/" target="_blank" rel="noopener" data-s="小黑喵创作台 blackcat studio 官网" data-t="小黑喵创作台" data-c="站点">
+      <div class="st"><span>S-06</span><span class="live"><i></i>LIVE</span></div>
+      <div class="nm">小黑喵创作台</div><div class="u">/blackcat-studio</div><div class="dd">网页版 + V3 桌面版。</div>
+    </a>
+    <a class="site" href="https://alice-p197.github.io/HTML-editor/" target="_blank" rel="noopener" data-s="桌面 HTML 编辑器 html editor 官网" data-t="桌面 HTML 编辑器" data-c="站点">
+      <div class="st"><span>S-07</span><span class="live"><i></i>LIVE</span></div>
+      <div class="nm">桌面 HTML 编辑器</div><div class="u">/HTML-editor</div><div class="dd">v1.0.0 安装包。</div>
+    </a>
+    <a class="site" href="https://alice-p197.github.io/deepseek-lan-gateway/" target="_blank" rel="noopener" data-s="DeepSeek 局域网网关 gateway 官网" data-t="DeepSeek 局域网网关" data-c="站点">
+      <div class="st"><span>S-08</span><span class="live"><i></i>LIVE</span></div>
+      <div class="nm">DeepSeek 局域网网关</div><div class="u">/deepseek-lan-gateway</div><div class="dd">OpenAI 兼容接口说明。</div>
+    </a>
+    <a class="site" href="https://alice-p197.github.io/literature-archive/" target="_blank" rel="noopener" data-s="文献档案馆 literature archive 复现" data-t="文献档案馆" data-c="站点">
+      <div class="st"><span>S-09</span><span class="live"><i></i>LIVE</span></div>
+      <div class="nm">文献档案馆</div><div class="u">/literature-archive</div><div class="dd">复现源码 / 模型 / 结果图。</div>
+    </a>
+    <a class="site" href="https://alice-p197.github.io/deep-learning-site/" target="_blank" rel="noopener" data-s="深度学习学习站 deep learning 课程" data-t="深度学习学习站" data-c="站点">
+      <div class="st"><span>S-10</span><span class="live"><i></i>LIVE</span></div>
+      <div class="nm">深度学习学习站</div><div class="u">/deep-learning-site</div><div class="dd">数学基础到大模型部署。</div>
+    </a>
+    <a class="site" href="https://alice-p197.github.io/black-cat-physics-lab/" target="_blank" rel="noopener" data-s="智慧物理实验室 physics lab 仿真" data-t="智慧物理实验室" data-c="站点">
+      <div class="st"><span>S-11</span><span class="live"><i></i>LIVE</span></div>
+      <div class="nm">智慧物理实验室</div><div class="u">/black-cat-physics-lab</div><div class="dd">可交互物理实验。</div>
+    </a>
+    <a class="site" href="https://alice-p197.github.io/optical-engineer-jobs/" target="_blank" rel="noopener" data-s="光学就业网 jobs 招聘 v2.0.0" data-t="光学就业网" data-c="站点">
+      <div class="st"><span>S-12</span><span class="live"><i></i>LIVE</span></div>
+      <div class="nm">光学就业网</div><div class="u">/optical-engineer-jobs</div><div class="dd">全国光学岗位聚合。</div>
+    </a>
+    <a class="site" href="https://alice-p197.github.io/ds_prime/" target="_blank" rel="noopener" data-s="DS Prime ds prime 入口" data-t="DS Prime" data-c="站点">
+      <div class="st"><span>S-13</span><span class="live"><i></i>LIVE</span></div>
+      <div class="nm">DS Prime</div><div class="u">/ds_prime</div><div class="dd">工具入口与资源分发。</div>
+    </a>
+    <a class="site" href="https://alice-p197.github.io/paper-repro-lab/" target="_blank" rel="noopener" data-s="论文复现实验室 paper repro 跳转" data-t="论文复现实验室 · 旧址" data-c="站点">
+      <div class="st"><span>S-14</span><span class="live"><i></i>LIVE</span></div>
+      <div class="nm">论文复现实验室 · 旧址</div><div class="u">/paper-repro-lab</div><div class="dd">跳转至文献档案馆。</div>
+    </a>
+  </div>
+</section>
+
+<!-- 04 时间线 -->
+<section class="sec" id="timeline">
+  <div class="s-head rv">
+    <div>
+      <div class="s-title"><span class="s-no">04</span><h2>时间线</h2><span class="s-cnt">08 → 11</span></div>
+      <p class="s-desc">按仓库创建时间与 Release 发布日还原，共 3 个半月。带版本号的为正式发布。</p>
+    </div>
+    <div class="s-media">
+      <img src="assets/fiber.jpg" alt="发光光纤束">
+      <div class="cap"><span>2026.08 — 2026.11</span><span>28 EVENTS</span></div>
+    </div>
+  </div>
+
+  <div class="tl rv">
+    <div class="mo">
+      <div class="mo-h"><span class="m">08</span><span class="y">2026</span><span class="c">07 EVENTS</span></div>
+      <div class="t">起步：桌面工具、宠物组件、打包技能。</div>
+      <div class="ev"><span class="d">08-11</span><span class="c"><b>首批 7 仓上线</b>：手势交互、img2threejs、网页转 APK / 桌面端、知乎发布器、罗小黑宠物。</span></div>
+      <div class="ev"><span class="d">08-13</span><span class="c">小黑喵工作台 <span class="v">v1.1</span>，后并入正式仓。</span></div>
+      <div class="ev"><span class="d">08-15</span><span class="c">DSH 桌面伴侣、猫咪治愈角、MATLAB 绘图工具集 26 函数。</span></div>
+      <div class="ev"><span class="d">08-16</span><span class="c">Nature 风格光谱瀑布图模板。</span></div>
+      <div class="ev"><span class="d">08-18</span><span class="c">readMD 上线；DSH 技能包。</span></div>
+      <div class="ev"><span class="d">08-25</span><span class="c"><a href="https://github.com/Alice-P197/Triplet_FOV30" target="_blank" rel="noopener">Cooke 三片式镜头</a>：EFL 50 / F5 / FOV 30°。</span></div>
+      <div class="ev"><span class="d">08-29</span><span class="c"><a href="https://github.com/Alice-P197/blackcat-studio" target="_blank" rel="noopener">小黑喵创作台</a>上线。</span></div>
+    </div>
+
+    <div class="mo">
+      <div class="mo-h"><span class="m">09</span><span class="y">2026</span><span class="c">06 EVENTS</span></div>
+      <div class="t">光学内核：ABCD、Collins、SLM、涡旋。</div>
+      <div class="ev"><span class="d">09-02</span><span class="c"><a href="https://github.com/Alice-P197/optical-engineer-jobs" target="_blank" rel="noopener">光学就业网</a> <span class="v">v2.0.0</span>。</span></div>
+      <div class="ev"><span class="d">09-08</span><span class="c"><a href="https://github.com/Alice-P197/laser-cavity-analysis" target="_blank" rel="noopener">谐振腔 ABCD 工具箱</a>：热透镜、GRIN、稳定图。</span></div>
+      <div class="ev"><span class="d">09-09</span><span class="c"><a href="https://github.com/Alice-P197/collins_equation" target="_blank" rel="noopener">Collins 衍射积分工具箱</a>。</span></div>
+      <div class="ev"><span class="d">09-12</span><span class="c">物理教学 MATLAB 库 + 智慧物理实验室。</span></div>
+      <div class="ev"><span class="d">09-15</span><span class="c">SLM 螺旋轴锥：1920×1080、1064 nm、200 mm、200 mW。</span></div>
+      <div class="ev"><span class="d">09-30</span><span class="c">花瓣模激光：LG 本征模式叠加。</span></div>
+    </div>
+
+    <div class="mo">
+      <div class="mo-h"><span class="m">10</span><span class="y">2026</span><span class="c">04 EVENTS</span></div>
+      <div class="t">复现体系：从单点仿真到可下载成果。</div>
+      <div class="ev"><span class="d">10-02</span><span class="c">菲涅尔衍射三算法对比：S-FFT / T-FFT / D-FFT。</span></div>
+      <div class="ev"><span class="d">10-09</span><span class="c">涡旋光旋转多普勒测速（丁友 2021 复现）。</span></div>
+      <div class="ev"><span class="d">10-21</span><span class="c">双相位编码涡旋阵列；同日多仓集中整理。</span></div>
+      <div class="ev"><span class="d">10-27</span><span class="c"><a href="https://alice-p197.github.io/literature-archive/" target="_blank" rel="noopener">文献档案馆</a> <span class="v">v1.0.0</span>：Nature 2025 光学生成模型，MATLAB 纯 CPU。</span></div>
+    </div>
+
+    <div class="mo">
+      <div class="mo-h"><span class="m">11</span><span class="y">2026</span><span class="c">11 EVENTS</span></div>
+      <div class="t">产品化：官网、安装包、双端架构。</div>
+      <div class="ev"><span class="d">11-02</span><span class="c">论文复现实验室迁址 paper-repro-lab。</span></div>
+      <div class="ev"><span class="d">11-05</span><span class="c">深度学习学习站上线。</span></div>
+      <div class="ev"><span class="d">11-06</span><span class="c">个人主页上线；同日多个站点统一更新。</span></div>
+      <div class="ev"><span class="d">11-07</span><span class="c"><a href="https://github.com/Alice-P197/miaoxiao" target="_blank" rel="noopener">喵小盒</a> <span class="v">v3.10.1</span>。</span></div>
+      <div class="ev"><span class="d">11-08</span><span class="c"><a href="https://github.com/Alice-P197/deepseek-lan-gateway" target="_blank" rel="noopener">DeepSeek 网关</a> <span class="v">v1.0.0</span>。</span></div>
+      <div class="ev"><span class="d">11-09</span><span class="c"><a href="https://alice-p197.github.io/BlueSpirit/" target="_blank" rel="noopener">蓝灵官网</a> <span class="v">v1.2.0</span>。</span></div>
+      <div class="ev"><span class="d">11-10</span><span class="c"><a href="https://alice-p197.github.io/meow-optics/" target="_blank" rel="noopener">光学宝典官网</a> <span class="v">v1.1</span>；智光计算小程序。</span></div>
+      <div class="ev"><span class="d">11-16</span><span class="c"><b>光学宝典 V2 双端</b>：客户端 + 光屿服务端 <span class="v">v151-test64</span>。</span></div>
+      <div class="ev"><span class="d">11-20</span><span class="c">小黑喵聊天 <span class="v">v3.6.4</span>。</span></div>
+      <div class="ev"><span class="d">11-21</span><span class="c">桌面 HTML 编辑器 <span class="v">v1.0.0</span>。</span></div>
+      <div class="ev"><span class="d">11-23</span><span class="c"><b>小黑喵阅读器</b> <span class="v">v1.0.0</span>。</span></div>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer class="wrap">
-  <span>© 2026 · 内容遵循各仓库所附许可协议</span>
+<footer>
+  <span>ALICE-P197 · NAV INDEX · 2026-11-28</span>
   <span>
-    <a href="https://github.com/Alice-P197" target="_blank" rel="noopener">GitHub</a>
-    &nbsp;·&nbsp;
-    <a href="https://alice-p197.github.io/literature-archive/" target="_blank"
-       rel="noopener">Literature Archive</a>
+    <a href="https://github.com/Alice-P197" target="_blank" rel="noopener">GITHUB</a> ·
+    <a href="#top">TOP</a>
   </span>
 </footer>
 
 <script>
-var SITES = [
-  { no: "01", title: "文献档案馆", en: "Literature Archive",
-    desc: "光学论文复现与文献索引，收录 7 篇复现记录与 7 个研究方向。",
-    tag: "复现 · 索引",
-    url: "https://alice-p197.github.io/literature-archive/",
-    repo: "literature-archive" },
-  { no: "02", title: "深度学习学习站", en: "Deep Learning Site",
-    desc: "17 章深度学习教程，覆盖数学基础、网络结构、训练与工程部署。",
-    tag: "教程 · 工程",
-    url: "https://alice-p197.github.io/deep-learning-site/",
-    repo: "deep-learning-site" },
-  { no: "03", title: "创作台", en: "Black Cat Studio",
-    desc: "面向技术写作的排版与内容编排工具，提供网页版与桌面端。",
-    tag: "写作 · 工具",
-    url: "https://alice-p197.github.io/blackcat-studio/",
-    repo: "blackcat-studio" },
-  { no: "04", title: "光学就业网", en: "Optics Careers",
-    desc: "光学工程师岗位聚合与在招有效性校验，支持按方向与城市筛选。",
-    tag: "招聘 · 聚合",
-    url: "https://alice-p197.github.io/optical-engineer-jobs/",
-    repo: "optical-engineer-jobs" },
-  { no: "05", title: "智慧物理实验室", en: "Physics Lab",
-    desc: "可交互的物理实验演示，用于教学演示与原理验证。",
-    tag: "教学 · 可视化",
-    url: "https://alice-p197.github.io/black-cat-physics-lab/",
-    repo: "black-cat-physics-lab" },
-  { no: "06", title: "DS Prime", en: "DS Prime",
-    desc: "工具入口与资源分发页面。",
-    tag: "应用",
-    url: "https://alice-p197.github.io/ds_prime/",
-    repo: "ds_prime" }
-];
+// sticky bar
+(function(){
+  var bar = document.getElementById('topbar');
+  function onScroll(){ bar.classList.toggle('stuck', window.scrollY > 80); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+})();
 
-var GROUPS = [
-  { name: "光学与计算光学", repos: [
-    "collins_equation", "slm-phase-optimization", "petal-mode-laser",
-    "double-phase-encoding-vortex-array", "rotational-doppler-vortex-detection",
-    "fresnel-diffraction-matlab", "laser-cavity-analysis", "Triplet_FOV30",
-    "doe-image-reconstruction", "waterfall-plot",
-    "matlab-plot-schematics-toolkits" ] },
-  { name: "站点与文档", repos: [
-    "literature-archive", "deep-learning-site", "readMD" ] },
-  { name: "教学与科普", repos: [
-    "black-cat-physics-lab", "MATLAB_for_Physics_Education" ] },
-  { name: "网页工具", repos: [
-    "blackcat-studio", "optical-engineer-jobs", "ds_prime", "cat-healing",
-    "luoxiaohei-desktop-pet", "gesture_interaction" ] },
-  { name: "DeepSeek Harness", repos: [
-    "dsh-skills", "dsh-companion-kit", "deepseek-terminal", "xunjie-software" ] },
-  { name: "技能与打包", repos: [
-    "web-to-android-apk-skill", "web-to-windows-desktop-skill", "img2threejs",
-    "zhihu-publisher-full", "auto_sender_docs" ] },
-  { name: "归档", repos: [ "xiaoheimiao-workbench", "workbench" ] }
-];
+// command palette
+(function(){
+  var q = document.getElementById('q'), res = document.getElementById('res'), wrap = document.getElementById('cmd');
+  var items = [].slice.call(document.querySelectorAll('[data-s]')).map(function(a){
+    return { t: a.dataset.t, u: a.dataset.u || a.getAttribute('href'), c: a.dataset.c, s: (a.dataset.s || '').toLowerCase(), k: (a.dataset.s || '').toLowerCase() };
+  });
+  (function(){ var seen = {}, uniq = []; items.forEach(function(it){ var key = it.t + '|' + it.u; if(!seen[key]){ seen[key] = 1; uniq.push(it); } }); items = uniq; })();
+  var hits = [], sel = -1;
+  function close(){ res.classList.remove('on'); sel = -1; }
+  function open(html){ res.innerHTML = html; res.classList.add('on'); }
+  function search(){
+    var kw = q.value.trim().toLowerCase();
+    if(!kw){ close(); return; }
+    var toks = kw.split(/\s+/);
+    hits = items.filter(function(it){ return toks.every(function(t){ return it.s.indexOf(t) > -1; }); });
+    hits.sort(function(a,b){ var ap = a.t.toLowerCase().indexOf(kw) === 0 ? 0 : 1, bp = b.t.toLowerCase().indexOf(kw) === 0 ? 0 : 1; return ap - bp; });
+    hits = hits.slice(0, 9);
+    if(!hits.length){ open('<div class="empty">没有匹配。试试：meow / 阅读器 / 工具 / v1.0</div>'); return; }
+    open('<div class="hit">' + hits.length + ' MATCH</div>' + hits.map(function(h, i){
+      return '<a href="' + h.u + '" target="_blank" rel="noopener" data-i="' + i + '"><span class="ct">' + h.t +
+        '</span><span class="cr">' + h.u.replace('https://','') + '</span><span class="cc">' + h.c + '</span></a>';
+    }).join(''));
+    sel = -1;
+  }
+  q.addEventListener('input', search);
+  q.addEventListener('focus', function(){ if(q.value.trim()) search(); });
+  q.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ if(hits.length) window.open(hits[0].u, '_blank'); }
+    if(e.key === 'Escape'){ q.blur(); close(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); q.focus(); q.select(); }
+    if(e.key === '/' && document.activeElement !== q){ e.preventDefault(); q.focus(); }
+  });
+  document.getElementById('kbtn').addEventListener('click', function(e){ e.preventDefault(); q.focus(); });
+  document.addEventListener('click', function(e){ if(!wrap.contains(e.target)) close(); });
+})();
 
-function card(s) {
-  return '<div class="card">' +
-    '<span class="c-num">' + s.no + '</span>' +
-    '<div class="c-title"><a href="' + s.url + '" target="_blank" rel="noopener"' +
-    ' data-track="open_site" data-track-label="' + s.repo + '">' + s.title +
-    '</a></div>' +
-    '<div class="c-en">' + s.en + '</div>' +
-    '<div class="c-desc">' + s.desc + '</div>' +
-    '<div class="c-foot"><span class="c-tag">' + s.tag + '</span>' +
-    '<a class="c-go" href="' + s.url + '" target="_blank" rel="noopener"' +
-    ' aria-label="打开 ' + s.title + '">访问 →</a></div>' +
-    '</div>';
-}
+// reveal + fallback
+(function(){
+  var rvs = document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){ rvs.forEach(function(e){ e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.1, rootMargin:'0px 0px -6% 0px'});
+  rvs.forEach(function(e){ io.observe(e); });
+  setTimeout(function(){ rvs.forEach(function(e){ e.classList.add('in'); }); }, 1800);
+})();
 
-function repoList() {
-  return GROUPS.map(function (g) {
-    var items = g.repos.map(function (r) {
-      return '<li><a href="https://github.com/Alice-P197/' + r + '"' +
-        ' target="_blank" rel="noopener">' + r + '</a></li>';
-    }).join("");
-    return '<div class="grp"><h3>' + g.name + ' · ' + g.repos.length +
-      '</h3><ul>' + items + '</ul></div>';
-  }).join("");
-}
-
-document.getElementById("siteCards").innerHTML = SITES.map(card).join("");
-document.getElementById("repoCols").innerHTML = repoList();
+// card spotlight
+(function(){
+  document.querySelectorAll('.pcard').forEach(function(c){
+    c.addEventListener('pointermove', function(e){
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+})();
 </script>
-
-<script src="https://alice-p197.github.io/analytics.js" defer></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
