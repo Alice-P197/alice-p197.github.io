@@ -66,7 +66,6 @@
       "name": "小黑喵聊天",
       "repo": "meowchat",
       "desc": "多模型接入的聊天客户端，桌面与移动端同源。",
-      "site_label": "下载页",
       "platform": "APK"
     },
     {
@@ -75,7 +74,6 @@
       "name": "小黑喵阅读器",
       "repo": "xiaohimiao-reader",
       "desc": "Windows Markdown 阅读器：多标签、目录、LaTeX、源码模式。",
-      "site_label": "下载页",
       "platform": "EXE"
     },
     {
@@ -84,7 +82,6 @@
       "name": "喵小盒",
       "repo": "miaoxiao",
       "desc": "Android 桌面悬浮黑猫：日报周报、HTML 预览、PDF。",
-      "site_label": "下载页",
       "platform": "APK"
     },
     {
@@ -125,7 +122,6 @@
       "name": "桌面 HTML 编辑器",
       "repo": "HTML-editor",
       "desc": "实时预览，预览区内可直接所见即所得编辑。",
-      "site_label": "下载页",
       "platform": ""
     },
     {
@@ -166,8 +162,7 @@
       "name": "小黑喵 Agent 开发小课堂",
       "repo": "xiaoheimiao-agent-class",
       "badge": "20 章 · 54 题",
-      "desc": "5 阶段、20 章、54 道可运行代码题的交互式 Agent 工程教程，Python × JS 双栈与 BYOK 工作台。",
-      "site_label": "进入"
+      "desc": "5 阶段、20 章、54 道可运行代码题的交互式 Agent 工程教程，Python × JS 双栈与 BYOK 工作台。"
     },
     {
       "id": "P-16",
@@ -175,8 +170,7 @@
       "name": "光学知识库",
       "repo": "optics-kb",
       "badge": "v2.0.0",
-      "desc": "光学知识库：公式、概念与工程速查。",
-      "site_label": "打开"
+      "desc": "光学知识库：公式、概念与工程速查。"
     },
     {
       "id": "P-17",
@@ -190,8 +184,7 @@
           "label": "教程",
           "url": "https://alice-p197.github.io/the-cosmos/tutorial/"
         }
-      ],
-      "site_label": "打开"
+      ]
     },
     {
       "id": "P-18",
@@ -230,8 +223,7 @@
       "name": "信号场 · SIGNAL FIELD",
       "repo": "signal-field",
       "badge": "在线",
-      "desc": "工业风与信号场视觉的个人导航页。",
-      "site_label": "打开"
+      "desc": "工业风与信号场视觉的个人导航页。"
     },
     {
       "id": "P-22",
