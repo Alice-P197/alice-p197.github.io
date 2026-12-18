@@ -68,32 +68,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 
 /* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;padding:132px 0 18px}
-.hero-bg{position:absolute;inset:0;pointer-events:none;background:
-  radial-gradient(56% 78% at 82% 26%,rgba(89,216,255,.12),transparent 62%),
-  radial-gradient(46% 62% at 8% 4%,rgba(216,242,79,.07),transparent 64%)}
-.hero-bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(89,216,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(89,216,255,.05) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(72% 82% at 50% 30%,#000,transparent 76%);mask-image:radial-gradient(72% 82% at 50% 30%,#000,transparent 76%)}
-.hero-in{position:relative;width:min(var(--maxw),92vw);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:56px;align-items:center}
-.hero-copy{min-width:0}
-.hero-h1{font-size:clamp(52px,6.4vw,92px);line-height:1;font-weight:800;letter-spacing:.01em;color:#f4f7fc;white-space:nowrap}
+.hero{position:relative;min-height:min(84vh,780px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding-top:64px}
+.hero-bg{position:absolute;inset:0;background:url("assets/lab.jpg") center 50%/cover no-repeat;filter:saturate(1.06) brightness(.9)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(5,7,12,.96) 0%,rgba(5,7,12,.8) 24%,rgba(5,7,12,.34) 52%,rgba(5,7,12,.08) 78%,rgba(5,7,12,.3) 100%),
+  linear-gradient(180deg,rgba(5,7,12,.78) 0%,rgba(5,7,12,0) 22%,rgba(5,7,12,0) 58%,#05070c 100%)}
+.hero-in{position:relative;width:min(var(--maxw),92vw);margin:0 auto;padding:40px 0 26px}
+.hero-h1{font-size:clamp(46px,6.4vw,92px);line-height:1;font-weight:800;letter-spacing:.01em;color:#f4f7fc;white-space:nowrap;text-shadow:0 12px 44px rgba(0,0,0,.55)}
 .hero-h1 em{font-style:normal;color:var(--lime)}
-.stats{display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:30px}
-.stat b{display:block;font-family:var(--mono);font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.1;color:var(--ink);letter-spacing:-.01em}
+.stats{display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:26px}
+.stat b{display:block;font-family:var(--mono);font-size:clamp(24px,2.5vw,32px);font-weight:700;line-height:1.1;color:var(--ink);letter-spacing:-.01em}
 .stat span{display:block;margin-top:4px;font-size:11.5px;color:var(--dim);letter-spacing:.14em}
-.jumps{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
-.jumps a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;background:rgba(8,12,20,.55);font-size:13px;color:var(--ink);transition:.2s}
+.jumps{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.jumps a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;background:rgba(8,12,20,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:13px;color:var(--ink);transition:.2s}
 .jumps a:hover{border-color:var(--lime);color:var(--lime)}
 .jumps a i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.08em}
 .jumps a.hl{border-color:rgba(216,242,79,.5);color:var(--lime)}
-.hero-meta{margin-top:24px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--dim)}
-.hero-visual{position:relative;margin:0;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.55);aspect-ratio:4/3;background:#080d16}
-.hero-visual img{width:100%;height:100%;object-fit:cover;object-position:58% 55%;filter:saturate(1.05) brightness(.96)}
-@media (max-width:980px){
-  .hero{padding:120px 0 12px}
-  .hero-in{grid-template-columns:1fr;gap:34px}
-  .hero-visual{max-width:620px;width:100%}
+.hero-meta{margin-top:26px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--dim)}
+@media (max-width:720px){
+  .hero{min-height:78vh;padding:104px 0 0}
+  .hero-in{padding:30px 0 20px}
+  .hero-bg{background-position:56% 50%}
 }
-@media (max-width:720px){.hero{padding:128px 0 8px}}
 
 /* ---------- search modal ---------- */
 .sm{position:fixed;inset:0;z-index:160;background:rgba(3,5,9,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12vh 4vw 0;display:flex;justify-content:center;align-items:flex-start}
@@ -318,26 +314,21 @@ html.js .rv.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6
 <section class="hero" id="top">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-in">
-    <div class="hero-copy">
-      <h1 class="hero-h1">小黑喵<em>HUB</em></h1>
-      <div class="stats">
-        <div class="stat"><b>58</b><span>公开仓库</span></div>
-        <div class="stat"><b>23</b><span>在线站点</span></div>
-        <div class="stat"><b>71</b><span>发布版本</span></div>
-      </div>
-      <div class="jumps">
-        <a class="hl" href="#wechat"><i>✦</i>公众号</a>
-        <a href="#products"><i>01</i>产品 22</a>
-        <a href="#sites"><i>02</i>站点 23</a>
-        <a href="#repos"><i>03</i>仓库 58</a>
-        <a href="#updates"><i>04</i>发布 71</a>
-        <a href="https://github.com/Alice-P197" target="_blank" rel="noopener"><i>↗</i>GitHub</a>
-      </div>
-      <div class="hero-meta"><span>更新于 2026-12-18</span></div>
+    <h1 class="hero-h1">小黑喵<em>HUB</em></h1>
+    <div class="stats">
+      <div class="stat"><b>58</b><span>公开仓库</span></div>
+      <div class="stat"><b>23</b><span>在线站点</span></div>
+      <div class="stat"><b>71</b><span>发布版本</span></div>
     </div>
-    <figure class="hero-visual rv">
-      <img src="assets/lab.jpg" alt="光学实验台与激光光路" width="1920" height="1080">
-    </figure>
+    <div class="jumps">
+      <a class="hl" href="#wechat"><i>✦</i>公众号</a>
+      <a href="#products"><i>01</i>产品 22</a>
+      <a href="#sites"><i>02</i>站点 23</a>
+      <a href="#repos"><i>03</i>仓库 58</a>
+      <a href="#updates"><i>04</i>发布 71</a>
+      <a href="https://github.com/Alice-P197" target="_blank" rel="noopener"><i>↗</i>GitHub</a>
+    </div>
+    <div class="hero-meta"><span>更新于 2026-12-18</span></div>
   </div>
 </section>
 
@@ -453,7 +444,7 @@ html.js .rv.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6
     </div>
     <div class="foot-note">
       <span>© 2026 小黑喵HUB · Alice-P197</span>
-      <span>数据更新于 2026-12-18 16:14（UTC+8）</span>
+      <span>数据更新于 2026-12-18 16:17（UTC+8）</span>
     </div>
   </div>
 </footer>
