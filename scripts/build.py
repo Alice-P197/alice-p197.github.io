@@ -412,13 +412,12 @@ def main():
     print("[4/4] rendering")
     token = {
         "TITLE": esc(cfg["brand"]["title"]),
-        "DESC": esc("%s的导航站：%d 个产品、%d 个在线站点、%d 个公开仓库、%d 次发布。官网、安装包、源码一页直达。" % (
-            cfg["brand"]["name"], len(cfg["products"]), live_n, len(repos), total_releases)),
+        "DESC": esc("%s：%d 个产品、%d 个在线站点、%d 个公开仓库、%d 次发布。" % (
+            cfg["brand"].get("title") or cfg["brand"]["name"], len(cfg["products"]), live_n, len(repos), total_releases)),
         "BRAND_NAME": esc(cfg["brand"]["name"]),
+        "BRAND_TITLE": esc(cfg["brand"].get("title") or cfg["brand"]["name"]),
         "BRAND_EN": esc(cfg["brand"].get("en", "")),
-        "HEADLINE": esc(cfg["brand"].get("headline", "导航站")),
-        "TAGLINE": esc(cfg["brand"].get("tagline", "")),
-        "LEDE": esc(cfg["brand"].get("lede", "")),
+        "HEADLINE_HTML": re.sub(r"([A-Za-z0-9]+)$", r"<em>\1</em>", esc(cfg["brand"].get("headline", ""))),
         "GITHUB_URL": esc(gh),
         "GITHUB_HANDLE": esc(owner),
         "YEAR": str(CST.year),

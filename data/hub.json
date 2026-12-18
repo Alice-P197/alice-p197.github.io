@@ -1,18 +1,18 @@
 {
   "_comment": "Curated config for the hub build. Live data (repos / releases / site probe) comes from scripts/build.py.",
   "brand": {
-    "name": "光学小黑喵",
-    "en": "OPTICS BLACK CAT",
-    "title": "光学小黑喵 · 导航站",
-    "headline": "导航站",
-    "tagline": "把顶刊光学论文讲透，把光学工具做出来。",
-    "lede": "官网、安装包、源码，一页直达。",
+    "name": "小黑喵",
+    "en": "BLACK CAT HUB",
+    "title": "小黑喵HUB",
+    "headline": "小黑喵HUB",
+    "tagline": "",
+    "lede": "",
     "github": "Alice-P197"
   },
   "wechat": {
     "name": "Robin小黑喵",
     "id": "sites_at_black_cat",
-    "desc": "光学小黑喵的公众号：顶刊文献解读、光学仿真工具与软件动态。",
+    "desc": "小黑喵的公众号：顶刊文献解读、光学仿真工具与软件动态。",
     "tags": [
       "顶刊文献解读",
       "光学仿真工具",
