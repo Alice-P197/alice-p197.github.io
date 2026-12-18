@@ -1,0 +1,471 @@
+{
+  "_comment": "Curated config for the hub build. Live data (repos / releases / site probe) comes from scripts/build.py.",
+  "brand": {
+    "name": "光学小黑喵",
+    "en": "OPTICS BLACK CAT",
+    "title": "光学小黑喵 · 导航站",
+    "headline": "导航站",
+    "tagline": "把顶刊光学论文讲透，把光学工具做出来。",
+    "lede": "官网、安装包、源码，一页直达。",
+    "github": "Alice-P197"
+  },
+  "wechat": {
+    "name": "Robin小黑喵",
+    "id": "sites_at_black_cat",
+    "desc": "光学小黑喵的公众号：顶刊文献解读、光学仿真工具与软件动态。",
+    "tags": [
+      "顶刊文献解读",
+      "光学仿真工具",
+      "小黑喵软件"
+    ],
+    "avatar": "assets/wechat-avatar.jpg",
+    "qr": "assets/wechat-qr.png"
+  },
+  "product_groups": [
+    {
+      "id": "meow",
+      "name": "小黑喵应用族",
+      "en": "MEOW APPS"
+    },
+    {
+      "id": "tools",
+      "name": "工具 · 开发",
+      "en": "TOOLS & DEV"
+    },
+    {
+      "id": "learn",
+      "name": "知识 · 教程",
+      "en": "KNOWLEDGE"
+    },
+    {
+      "id": "lab",
+      "name": "作品 · 实验",
+      "en": "WORKS"
+    }
+  ],
+  "products": [
+    {
+      "id": "P-01",
+      "group": "meow",
+      "name": "小黑喵光学宝典",
+      "repo": "meow-optics",
+      "badge": "v1.1 · APK",
+      "desc": "光学设计与仿真工作台：安卓客户端 + 光屿服务端。"
+    },
+    {
+      "id": "P-02",
+      "group": "meow",
+      "name": "光学宝典 V2 · 光屿",
+      "repo": "Meow-optics-V2",
+      "desc": "V2 测试版：Android 客户端 + 光屿服务端。",
+      "platform": ""
+    },
+    {
+      "id": "P-03",
+      "group": "meow",
+      "name": "小黑喵聊天",
+      "repo": "meowchat",
+      "desc": "多模型接入的聊天客户端，桌面与移动端同源。",
+      "site_label": "下载页",
+      "platform": "APK"
+    },
+    {
+      "id": "P-04",
+      "group": "meow",
+      "name": "小黑喵阅读器",
+      "repo": "xiaohimiao-reader",
+      "desc": "Windows Markdown 阅读器：多标签、目录、LaTeX、源码模式。",
+      "site_label": "下载页",
+      "platform": "EXE"
+    },
+    {
+      "id": "P-05",
+      "group": "meow",
+      "name": "喵小盒",
+      "repo": "miaoxiao",
+      "desc": "Android 桌面悬浮黑猫：日报周报、HTML 预览、PDF。",
+      "site_label": "下载页",
+      "platform": "APK"
+    },
+    {
+      "id": "P-06",
+      "group": "meow",
+      "name": "小黑喵创作台",
+      "repo": "blackcat-studio",
+      "desc": "公众号 Markdown 排版：多主题、LaTeX、代码高亮、一键复制。",
+      "platform": ""
+    },
+    {
+      "id": "P-07",
+      "group": "meow",
+      "name": "小黑喵工作台",
+      "repo": "xiaoheimiao-workbench",
+      "desc": "暖色黑喵主题的 Windows 效率工作台。",
+      "platform": "EXE"
+    },
+    {
+      "id": "P-08",
+      "group": "meow",
+      "name": "蓝灵 BlueSpirit",
+      "repo": "BlueSpirit",
+      "desc": "AI 光学设计工作台：Optiland、镜头库、光场调控与专用设计 Agent。含 Windows 安装包与 SHA256 校验。",
+      "platform": "EXE"
+    },
+    {
+      "id": "P-09",
+      "group": "meow",
+      "name": "智光计算",
+      "repo": "meow-optics-miniprogram",
+      "badge": "小程序",
+      "desc": "光学小程序：手册 + 计算器 + 规则式助手。"
+    },
+    {
+      "id": "P-10",
+      "group": "tools",
+      "name": "桌面 HTML 编辑器",
+      "repo": "HTML-editor",
+      "desc": "实时预览，预览区内可直接所见即所得编辑。",
+      "site_label": "下载页",
+      "platform": ""
+    },
+    {
+      "id": "P-11",
+      "group": "tools",
+      "name": "readMD",
+      "repo": "readMD",
+      "badge": "开源",
+      "desc": "Markdown 阅读器：秒开渲染、自动纠错、扫描 OCR、网页转 Markdown。"
+    },
+    {
+      "id": "P-12",
+      "group": "tools",
+      "name": "迅捷软件 · 工具集",
+      "repo": "xunjie-software",
+      "desc": "NexusAI、日记桌面、截图工具三款小工具。",
+      "platform": ""
+    },
+    {
+      "id": "P-13",
+      "group": "tools",
+      "name": "DeepSeek 终端",
+      "repo": "deepseek-terminal",
+      "desc": "安卓端命令行风格客户端。",
+      "platform": "APK"
+    },
+    {
+      "id": "P-14",
+      "group": "tools",
+      "name": "Zero · 桌面 AI 智能体",
+      "repo": "Zero",
+      "desc": "Windows 桌面 AI 智能体：语音或文字唤起桌面光球，调用工具链，生成可操作的液态界面，内置 Optiland 光学工作台。",
+      "platform": "EXE"
+    },
+    {
+      "id": "P-15",
+      "group": "learn",
+      "name": "小黑喵 Agent 开发小课堂",
+      "repo": "xiaoheimiao-agent-class",
+      "badge": "20 章 · 54 题",
+      "desc": "5 阶段、20 章、54 道可运行代码题的交互式 Agent 工程教程，Python × JS 双栈与 BYOK 工作台。",
+      "site_label": "进入"
+    },
+    {
+      "id": "P-16",
+      "group": "learn",
+      "name": "光学知识库",
+      "repo": "optics-kb",
+      "badge": "v2.0.0",
+      "desc": "光学知识库：公式、概念与工程速查。",
+      "site_label": "打开"
+    },
+    {
+      "id": "P-17",
+      "group": "learn",
+      "name": "The Cosmos",
+      "repo": "the-cosmos",
+      "badge": "Field Guide",
+      "desc": "交互式宇宙图鉴 + 10 章天体物理互动教程：Friedmann 方程、红移、暗物质与引力波。",
+      "extra": [
+        {
+          "label": "教程",
+          "url": "https://alice-p197.github.io/the-cosmos/tutorial/"
+        }
+      ],
+      "site_label": "打开"
+    },
+    {
+      "id": "P-18",
+      "group": "lab",
+      "name": "猫咪治愈角",
+      "repo": "cat-healing",
+      "badge": "组件",
+      "desc": "桌面角落小黑猫：12 只猫、可拖拽。"
+    },
+    {
+      "id": "P-19",
+      "group": "lab",
+      "name": "罗小黑桌面宠物",
+      "repo": "luoxiaohei-desktop-pet",
+      "badge": "早期版",
+      "desc": "桌面常驻小黑的早期版本，后续并入喵小盒。"
+    },
+    {
+      "id": "P-20",
+      "group": "lab",
+      "name": "听键成诗",
+      "repo": "keyboard-poem-demo",
+      "badge": "新作",
+      "desc": "从 28.51 秒机械键盘声反推宋词《雨霖铃》：真实信号处理 + 全宋词 21,050 首检索 + 交互可视化 + 1080p 旁白视频。",
+      "site_label": "演示",
+      "extra": [
+        {
+          "label": "视频",
+          "url": "https://alice-p197.github.io/keyboard-poem-demo/demo.mp4"
+        }
+      ]
+    },
+    {
+      "id": "P-21",
+      "group": "lab",
+      "name": "信号场 · SIGNAL FIELD",
+      "repo": "signal-field",
+      "badge": "在线",
+      "desc": "工业风与信号场视觉的个人导航页。",
+      "site_label": "打开"
+    },
+    {
+      "id": "P-22",
+      "group": "lab",
+      "name": "听键成文 · KeyScribe",
+      "repo": "keyboard-transcription-lab",
+      "badge": "新作",
+      "desc": "录制/上传键盘敲击声 → 起音检测 → 24 带 Mel 声学指纹 → 校准分类 → 全拼转中文 → 与真实输入逐键对照评测。",
+      "site_label": "演示"
+    }
+  ],
+  "repo_categories": {
+    "应用 · 产品": [
+      "Zero",
+      "meow-optics",
+      "Meow-optics-V2",
+      "meow-optics-miniprogram",
+      "meowchat",
+      "xiaohimiao-reader",
+      "miaoxiao",
+      "blackcat-studio",
+      "xiaoheimiao-workbench",
+      "BlueSpirit",
+      "readMD",
+      "HTML-editor",
+      "luoxiaohei-desktop-pet",
+      "cat-healing",
+      "xunjie-software",
+      "deepseek-terminal"
+    ],
+    "科研 · 光学与计算": [
+      "light-needle",
+      "asm-optics-demo",
+      "literature-archive",
+      "doe-image-reconstruction",
+      "slm-phase-optimization",
+      "collins_equation",
+      "laser-cavity-analysis",
+      "fresnel-diffraction-matlab",
+      "petal-mode-laser",
+      "rotational-doppler-vortex-detection",
+      "double-phase-encoding-vortex-array",
+      "Triplet_FOV30",
+      "waterfall-plot",
+      "matlab-plot-schematics-toolkits",
+      "MATLAB_for_Physics_Education",
+      "dop-modulation"
+    ],
+    "站点 · 知识与内容": [
+      "keyboard-transcription-lab",
+      "xiaoheimiao-agent-class",
+      "the-cosmos",
+      "optics-kb",
+      "signal-field",
+      "keyboard-poem-demo",
+      "alice-p197.github.io",
+      "optical-engineer-jobs",
+      "deep-learning-site",
+      "black-cat-physics-lab",
+      "ds_prime",
+      "paper-repro-lab",
+      "auto_sender_docs"
+    ],
+    "工具 · 网关、技能与打包": [
+      "dsh-xiaomi-home",
+      "remotion-skills",
+      "xhs-publish-workflow",
+      "awesome-dsh-plugin",
+      "deepseek-lan-gateway",
+      "dsh-skills",
+      "dsh-companion-kit",
+      "gesture_interaction",
+      "img2threejs",
+      "web-to-android-apk-skill",
+      "web-to-windows-desktop-skill",
+      "workbench",
+      "zhihu-publisher-full"
+    ]
+  },
+  "repo_titles": {
+    "Zero": "Zero · 桌面 AI 智能体",
+    "meow-optics": "小黑喵光学宝典",
+    "Meow-optics-V2": "光学宝典 V2 · 光屿",
+    "meow-optics-miniprogram": "智光计算 · 光学小程序",
+    "meowchat": "小黑喵聊天",
+    "xiaohimiao-reader": "小黑喵阅读器",
+    "miaoxiao": "喵小盒",
+    "blackcat-studio": "小黑喵创作台",
+    "xiaoheimiao-workbench": "小黑喵工作台",
+    "BlueSpirit": "蓝灵 BlueSpirit",
+    "readMD": "readMD",
+    "HTML-editor": "桌面 HTML 编辑器",
+    "luoxiaohei-desktop-pet": "罗小黑桌面宠物",
+    "cat-healing": "猫咪治愈角",
+    "xunjie-software": "迅捷软件 · 工具集",
+    "deepseek-terminal": "DeepSeek 终端",
+    "light-needle": "光针相位元件仿真",
+    "asm-optics-demo": "角谱光学仿真演示",
+    "literature-archive": "文献档案馆",
+    "doe-image-reconstruction": "纯相位 DOE 图像重建",
+    "slm-phase-optimization": "SLM 螺旋轴锥相位优化",
+    "collins_equation": "Collins 衍射积分工具箱",
+    "laser-cavity-analysis": "激光谐振腔 ABCD",
+    "fresnel-diffraction-matlab": "菲涅尔衍射三算法",
+    "petal-mode-laser": "花瓣模激光",
+    "rotational-doppler-vortex-detection": "涡旋光旋转多普勒",
+    "double-phase-encoding-vortex-array": "双相位编码涡旋阵列",
+    "Triplet_FOV30": "Cooke 三片式镜头",
+    "waterfall-plot": "Nature 风格光谱瀑布图",
+    "matlab-plot-schematics-toolkits": "MATLAB 绘图工具集 26 函数",
+    "MATLAB_for_Physics_Education": "物理教学 MATLAB 库",
+    "keyboard-transcription-lab": "听键成文 · KeyScribe",
+    "xiaoheimiao-agent-class": "小黑喵 Agent 开发小课堂",
+    "the-cosmos": "The Cosmos",
+    "optics-kb": "光学知识库",
+    "signal-field": "信号场 · SIGNAL FIELD",
+    "keyboard-poem-demo": "听键成诗",
+    "alice-p197.github.io": "个人主页",
+    "optical-engineer-jobs": "光学就业网",
+    "deep-learning-site": "深度学习学习站",
+    "black-cat-physics-lab": "智慧物理实验室",
+    "ds_prime": "DS Prime",
+    "paper-repro-lab": "论文复现实验室 · 旧址",
+    "auto_sender_docs": "自动投递文档",
+    "zhihu-publisher-full": "知乎发布器",
+    "dsh-xiaomi-home": "小米智能家居 · DSH 插件",
+    "remotion-skills": "Remotion Skills",
+    "xhs-publish-workflow": "XHS Publish Workflow",
+    "awesome-dsh-plugin": "Awesome DSH Plugin",
+    "deepseek-lan-gateway": "DeepSeek 局域网网关",
+    "dsh-skills": "DSH 技能包",
+    "dsh-companion-kit": "DSH 桌面伴侣",
+    "gesture_interaction": "手势交互",
+    "img2threejs": "图片转 3D",
+    "web-to-android-apk-skill": "网页转 APK 技能",
+    "web-to-windows-desktop-skill": "网页转桌面端技能",
+    "workbench": "工作台 · 归档",
+    "dop-modulation": "DOP 调制 · 论文复现"
+  },
+  "sites": {
+    "meow-optics": {
+      "name": "小黑喵光学宝典",
+      "desc": "官网 + 安卓安装包。"
+    },
+    "meowchat": {
+      "name": "小黑喵聊天",
+      "desc": "APK 下载。"
+    },
+    "xiaohimiao-reader": {
+      "name": "小黑喵阅读器",
+      "desc": "Windows 安装包。"
+    },
+    "miaoxiao": {
+      "name": "喵小盒",
+      "desc": "APK 下载。"
+    },
+    "BlueSpirit": {
+      "name": "蓝灵 BlueSpirit",
+      "desc": "Windows 安装包 + 校验和。"
+    },
+    "blackcat-studio": {
+      "name": "小黑喵创作台",
+      "desc": "网页版 + 桌面版。"
+    },
+    "HTML-editor": {
+      "name": "桌面 HTML 编辑器",
+      "desc": "Windows 安装包。"
+    },
+    "deepseek-lan-gateway": {
+      "name": "DeepSeek 局域网网关",
+      "desc": "OpenAI 兼容接口说明。"
+    },
+    "literature-archive": {
+      "name": "文献档案馆",
+      "desc": "复现源码 / 模型 / 结果图。"
+    },
+    "deep-learning-site": {
+      "name": "深度学习学习站",
+      "desc": "数学基础到大模型部署。"
+    },
+    "black-cat-physics-lab": {
+      "name": "智慧物理实验室",
+      "desc": "可交互物理实验。"
+    },
+    "optical-engineer-jobs": {
+      "name": "光学就业网",
+      "desc": "全国光学岗位聚合。"
+    },
+    "ds_prime": {
+      "name": "DS Prime",
+      "desc": "工具入口与资源分发。"
+    },
+    "paper-repro-lab": {
+      "name": "论文复现实验室 · 旧址",
+      "desc": "跳转至文献档案馆。"
+    },
+    "xiaoheimiao-agent-class": {
+      "name": "小黑喵 Agent 开发小课堂",
+      "desc": "20 章 · 54 道可运行代码题。"
+    },
+    "Zero": {
+      "name": "Zero",
+      "desc": "桌面 AI 智能体 + 光学工作台。"
+    },
+    "signal-field": {
+      "name": "信号场 · SIGNAL FIELD",
+      "desc": "工业风与信号场视觉的个人导航页。"
+    },
+    "the-cosmos": {
+      "name": "The Cosmos",
+      "desc": "宇宙交互图鉴 + 10 章天体物理教程。"
+    },
+    "optics-kb": {
+      "name": "光学知识库",
+      "desc": "光学公式、概念与工程速查。"
+    },
+    "keyboard-poem-demo": {
+      "name": "听键成诗",
+      "desc": "28.51s 键盘声反推宋词《雨霖铃》。"
+    },
+    "keyboard-transcription-lab": {
+      "name": "听键成文 · KeyScribe",
+      "desc": "键盘声转录实验室：录音/校准/分类/拼音解码/真值评测。"
+    },
+    "awesome-dsh-plugin": {
+      "name": "Awesome DSH Plugin",
+      "desc": "DeepSeek Harness 插件精选列表。"
+    },
+    "auto_sender_docs": {
+      "name": "自动投递文档",
+      "desc": "自动化邮件工作流 Skill 文档与可视化页。"
+    }
+  },
+  "release_exclude": [
+    "MATLAB_for_Physics_Education"
+  ]
+}
