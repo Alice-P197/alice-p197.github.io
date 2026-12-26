@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-25T09:25:19+08:00",
+ "generated_at": "2026-12-26T09:17:42+08:00",
  "owner": "Alice-P197",
  "stats": {
-  "repos": 61,
+  "repos": 62,
   "sites": 24,
   "sites_live": 24,
-  "releases": 72,
+  "releases": 73,
   "products": 22
  },
  "sites": [
@@ -156,6 +156,12 @@
  ],
  "latest": [
   {
+   "repo": "hello-snapper",
+   "tag": "v1.0.0",
+   "name": "Hello+Snapper v1.0.0",
+   "date": "2026-12-25T16:03:47+08:00"
+  },
+  {
    "repo": "Zero",
    "tag": "v0.5.0",
    "name": "Zero 0.5.0",
@@ -260,8 +266,15 @@
  ],
  "repos": [
   {
+   "name": "hello-snapper",
+   "pushed_at": "2026-12-25T08:37:27Z",
+   "language": "Python",
+   "has_pages": false,
+   "releases": 1
+  },
+  {
    "name": "alice-p197.github.io",
-   "pushed_at": "2026-12-24T01:32:26Z",
+   "pushed_at": "2026-12-25T01:25:26Z",
    "language": "HTML",
    "has_pages": true,
    "releases": 0
