@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-30T09:55:07+08:00",
+ "generated_at": "2026-12-31T09:45:20+08:00",
  "owner": "Alice-P197",
  "stats": {
-  "repos": 63,
+  "repos": 67,
   "sites": 24,
   "sites_live": 24,
-  "releases": 74,
+  "releases": 76,
   "products": 22
  },
  "sites": [
@@ -156,6 +156,18 @@
  ],
  "latest": [
   {
+   "repo": "CoDive",
+   "tag": "v1.0.0",
+   "name": "CoDive v1.0.0",
+   "date": "2026-12-31T01:51:31+08:00"
+  },
+  {
+   "repo": "dsh-deepdive",
+   "tag": "v0.3.0",
+   "name": "DeepDive v0.3.0",
+   "date": "2026-12-31T01:26:57+08:00"
+  },
+  {
    "repo": "optical-vortex-knots",
    "tag": "v1.0.0",
    "name": "v1.0.0 — 3D optical vortex knots",
@@ -262,18 +274,40 @@
    "tag": "v1.0.0",
    "name": "DEEPSEEK-TERMINAL v1.0.0",
    "date": "2026-08-12T22:06:12+08:00"
-  },
-  {
-   "repo": "xunjie-software",
-   "tag": "v1.0.0",
-   "name": "迅捷软件合集 v1.0.0",
-   "date": "2026-08-11T13:03:45+08:00"
   }
  ],
  "repos": [
   {
+   "name": "dsh-deepdive",
+   "pushed_at": "2026-12-30T19:05:07Z",
+   "language": "JavaScript",
+   "has_pages": false,
+   "releases": 1
+  },
+  {
+   "name": "CoDive",
+   "pushed_at": "2026-12-30T17:51:30Z",
+   "language": "JavaScript",
+   "has_pages": false,
+   "releases": 1
+  },
+  {
+   "name": "codex-readaloud",
+   "pushed_at": "2026-12-30T10:54:11Z",
+   "language": "PowerShell",
+   "has_pages": false,
+   "releases": 0
+  },
+  {
+   "name": "codex-theme",
+   "pushed_at": "2026-12-30T10:54:08Z",
+   "language": "JavaScript",
+   "has_pages": false,
+   "releases": 0
+  },
+  {
    "name": "alice-p197.github.io",
-   "pushed_at": "2026-12-29T03:45:10Z",
+   "pushed_at": "2026-12-30T01:55:15Z",
    "language": "HTML",
    "has_pages": true,
    "releases": 0
